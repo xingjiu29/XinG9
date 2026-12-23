@@ -651,8 +651,10 @@ input {
 .az-rail {
   position: fixed;
   right: 1px;
-  top: 50%;
-  transform: translateY(-50%);
+  top: 50svh;
+  transform: translate3d(0, -50%, 0);
+  -webkit-transform: translate3d(0, -50%, 0);
+  will-change: transform;
   z-index: 42;
   display: flex;
   flex-direction: column;
