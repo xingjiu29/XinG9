@@ -334,6 +334,31 @@ input {
   backdrop-filter: var(--lg-backdrop-url) blur(0.5px) saturate(180%) brightness(1.06);
 }
 
+/* Perimeter optical meniscus lens — enhances curved-edge glass refraction on iOS Safari WebKit */
+.lg-edge-lens {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 5.5px;
+  pointer-events: none;
+  z-index: 1;
+  -webkit-backdrop-filter: blur(0.5px) saturate(250%) contrast(1.18) brightness(1.12);
+  backdrop-filter: blur(0.5px) saturate(250%) contrast(1.18) brightness(1.12);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  mask-composite: exclude;
+}
+
+[data-theme="dark"] .lg-edge-lens {
+  -webkit-backdrop-filter: blur(0.5px) saturate(210%) contrast(1.16) brightness(1.18);
+  backdrop-filter: blur(0.5px) saturate(210%) contrast(1.16) brightness(1.18);
+}
+
+.lg-surface.lg-optical-ready .lg-edge-lens {
+  display: none;
+}
+
 .lg-rim {
   position: absolute;
   inset: 0;
@@ -402,8 +427,8 @@ input {
 }
 
 .lg-search-capsule {
-  width: 100%;
-  max-width: 540px;
+  width: 380px;
+  max-width: 100%;
   height: 46px;
   border-radius: 999px;
   display: flex;
@@ -515,14 +540,15 @@ input {
   z-index: 45;
   display: flex;
   justify-content: center;
-  padding: 0 28px 0 14px;
+  padding: 0;
   pointer-events: none;
 }
 
 .lg-client-dock {
   border-radius: 999px;
-  padding: 5px;
-  max-width: 100%;
+  padding: 3px;
+  width: 380px;
+  max-width: calc(100vw - 32px);
 }
 
 .client-tabs-inner {
@@ -530,10 +556,11 @@ input {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   align-items: center;
-  width: 312px;
-  max-width: calc(100vw - 44px);
+  width: 100%;
+  touch-action: none;
 }
 
+/* Silky 120fps GPU-Composited Liquid Glass Sliding Capsule (Generous Width) */
 .client-tab-thumb {
   position: absolute;
   top: 0;
@@ -542,9 +569,6 @@ input {
   border-radius: 999px;
   pointer-events: none;
   z-index: 0;
-  background: var(--lg-thumb-bg);
-  box-shadow: var(--lg-thumb-rim);
-  transform-origin: center center;
   will-change: transform, width;
   opacity: 0;
 }
@@ -555,13 +579,38 @@ input {
 
 .client-tab-thumb.is-animated {
   transition:
-    transform 0.46s cubic-bezier(0.26, 1.24, 0.36, 1),
-    width 0.46s cubic-bezier(0.26, 1.24, 0.36, 1),
-    background-color 0.22s ease,
-    box-shadow 0.22s ease;
+    transform 0.38s cubic-bezier(0.22, 1.14, 0.36, 1),
+    width 0.38s cubic-bezier(0.22, 1.14, 0.36, 1);
 }
 
-.client-tab-thumb.is-gliding {
+.client-tab-thumb-glass {
+  width: 100%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lg-thumb-bg);
+  box-shadow: var(--lg-thumb-rim);
+  transform-origin: center center;
+  will-change: transform;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@keyframes lg-jelly-glide {
+  0% {
+    transform: scale3d(1, 1, 1);
+  }
+  34% {
+    transform: scale3d(1.09, 0.91, 1);
+  }
+  72% {
+    transform: scale3d(0.985, 1.015, 1);
+  }
+  100% {
+    transform: scale3d(1, 1, 1);
+  }
+}
+
+.client-tab-thumb.is-gliding .client-tab-thumb-glass {
+  animation: lg-jelly-glide 0.42s cubic-bezier(0.22, 1, 0.36, 1);
   background: var(--lg-thumb-gliding);
   box-shadow:
     inset 0 1.4px 1px rgba(255, 255, 255, 0.96),
@@ -571,7 +620,7 @@ input {
     0 0 0 0.5px rgba(255, 255, 255, 0.45);
 }
 
-[data-theme="dark"] .client-tab-thumb.is-gliding {
+[data-theme="dark"] .client-tab-thumb.is-gliding .client-tab-thumb-glass {
   box-shadow:
     inset 0 1px 0.8px rgba(255, 255, 255, 0.22),
     inset 0 -0.8px 0.8px rgba(0, 0, 0, 0.3),
@@ -580,20 +629,25 @@ input {
     0 0 0 0.5px rgba(255, 255, 255, 0.09);
 }
 
+.client-tab-thumb.is-dragging .client-tab-thumb-glass {
+  transform: scale3d(1.06, 0.94, 1);
+  background: var(--lg-thumb-gliding);
+}
+
 .client-tab {
   position: relative;
   z-index: 1;
   border: 0;
   background: transparent;
   color: var(--ink);
-  height: 46px;
+  height: 48px;
   padding: 0;
   border-radius: 999px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.2s ease;
+  transition: transform 0.18s ease;
 }
 
 .client-tab:active {
@@ -643,36 +697,31 @@ input {
   padding: 0;
   margin: 0;
   border-radius: 50%;
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
-  font-size: 9px;
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  text-align: center;
   color: var(--ink-secondary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
+  place-items: center;
   cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   transition: background-color 0.14s ease, color 0.14s ease, transform 0.14s ease;
 }
 
-.az-item > span {
+.az-item svg {
   display: block;
-  line-height: 1;
-  text-box-trim: trim-both;
-  text-box-edge: cap alphabetic;
+  width: 16px;
+  height: 16px;
+  overflow: visible;
 }
 
-.az-item svg {
-  width: 8.5px;
-  height: 8.5px;
+.az-item-glyph {
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+  font-size: 9.2px;
+  font-weight: 650;
+  fill: currentColor;
 }
 
 .az-item.is-empty {
   opacity: 0.28;
   cursor: default;
-  pointer-events: none;
 }
 
 .az-item:hover:not(.is-empty):not(.is-active) {
@@ -1662,26 +1711,34 @@ a.mono-chip:hover {
     display: none;
   }
 
+  .search-dock-inner {
+    padding: 0;
+  }
+
+  /* Match Safari's official bottom bar width (83.4vw, centered symmetrically) for BOTH search & dock */
   .lg-search-capsule {
+    width: 83.4vw;
+    max-width: 360px;
     height: 44px;
   }
 
   .client-dock-fixed {
     bottom: max(12px, env(safe-area-inset-bottom));
-    padding: 0 24px;
+    padding: 0;
   }
 
   .lg-client-dock {
-    width: auto;
+    width: 83.4vw;
+    max-width: 360px;
   }
 
   .client-tabs-inner {
-    width: 322px;
-    max-width: calc(100vw - 58px);
+    width: 100%;
+    max-width: none;
   }
 
   .client-tab {
-    height: 45px;
+    height: 48px;
   }
 
   .az-rail {
@@ -1692,7 +1749,11 @@ a.mono-chip:hover {
   .az-item {
     width: 15px;
     height: 15px;
-    font-size: 8.5px;
+  }
+
+  .az-item svg {
+    width: 15px;
+    height: 15px;
   }
 
   .detail-hero {

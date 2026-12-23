@@ -171,13 +171,12 @@ let lastHapticTime = 0;
 
 function triggerHaptic() {
   const now = performance.now();
-  if (now - lastHapticTime < 35) return;
+  if (now - lastHapticTime < 14) return;
   lastHapticTime = now;
 
-  // Android / browsers supporting Vibration API
   if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
     try {
-      navigator.vibrate(8);
+      navigator.vibrate(10);
     } catch {
       // Ignore if blocked
     }
@@ -193,13 +192,28 @@ function triggerHaptic() {
   }
 }
 
+function getThumbMetrics(activeBtn) {
+  const containerW = els.clientTabsInner?.clientWidth || 0;
+  const slotLeft = activeBtn.offsetLeft;
+  const slotW = activeBtn.offsetWidth;
+  if (!slotW || !containerW) return { left: 0, width: 0 };
+
+  // Make active Liquid Glass capsule generously wider (~18% wider than 1/4 slot) while staying cleanly inside bounds
+  const extra = Math.min(20, Math.round(slotW * 0.18));
+  const width = Math.min(containerW, slotW + extra);
+  const idealLeft = slotLeft - (width - slotW) / 2;
+  const left = Math.max(0, Math.min(containerW - width, idealLeft));
+  return { left, width };
+}
+
 function positionClientThumb(activeBtn, animate = true) {
   const thumb = els.clientThumb;
   if (!thumb || !activeBtn) return;
 
-  const left = activeBtn.offsetLeft;
-  const width = activeBtn.offsetWidth;
+  const { left, width } = getThumbMetrics(activeBtn);
   if (!width) return;
+
+  thumb.classList.remove("is-dragging");
 
   if (!animate) {
     thumb.classList.remove("is-animated", "is-gliding");
@@ -209,16 +223,19 @@ function positionClientThumb(activeBtn, animate = true) {
     return;
   }
 
-  thumb.classList.add("is-ready", "is-animated", "is-gliding");
-  // Subtle liquid-jelly stretch during glide, then settle elastically
+  thumb.classList.add("is-ready", "is-animated");
   thumb.style.width = `${width}px`;
-  thumb.style.transform = `translate3d(${left}px, 0, 0) scaleX(1.08) scaleY(0.92)`;
+  thumb.style.transform = `translate3d(${left}px, 0, 0)`;
+
+  // Restart clean compositor-only jelly animation on inner glass without interrupting translate3d
+  thumb.classList.remove("is-gliding");
+  void thumb.offsetWidth;
+  thumb.classList.add("is-gliding");
 
   clearTimeout(glideTimer);
   glideTimer = setTimeout(() => {
-    thumb.style.transform = `translate3d(${left}px, 0, 0) scaleX(1) scaleY(1)`;
-    setTimeout(() => thumb.classList.remove("is-gliding"), 240);
-  }, 150);
+    thumb.classList.remove("is-gliding");
+  }, 430);
 }
 
 function showToast(msg) {
@@ -413,18 +430,19 @@ function renderPluginCard(p) {
 
 function renderAzRail(availableSet) {
   const searchTopBtn = `
-    <button class="az-item" type="button" data-az-action="top" aria-label="返回顶部搜索" title="返回顶部搜索">
-      <svg viewBox="0 0 16 16" width="10" height="10" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="7" cy="7" r="4.2"></circle>
-        <path d="m13 13-2.6-2.6"></path>
+    <div class="az-item" role="button" tabindex="0" data-az-action="top" aria-label="返回顶部搜索" title="返回顶部搜索">
+      <svg viewBox="0 0 16 16" aria-hidden="true">
+        <circle cx="7.3" cy="7.3" r="3.1" fill="none" stroke="currentColor" stroke-width="1.5"></circle>
+        <path d="m11.8 11.8-2.1-2.1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path>
       </svg>
-    </button>
+    </div>
   `;
 
+  // Pure SVG centered glyphs guarantee identical pixel-exact centering on iOS Safari & Chrome
   const lettersHtml = ALPHABET.map((letter) => {
     const hasItems = availableSet.has(letter);
     const active = hasItems && state.activeLetter === letter;
-    return `<button class="az-item ${hasItems ? "" : "is-empty"} ${active ? "is-active" : ""}" type="button" data-az-letter="${letter}" ${hasItems ? "" : 'tabindex="-1" aria-disabled="true"'}><span>${letter}</span></button>`;
+    return `<div class="az-item ${hasItems ? "" : "is-empty"} ${active ? "is-active" : ""}" role="button" data-az-letter="${letter}" ${hasItems ? 'tabindex="0"' : 'aria-disabled="true"'}><svg viewBox="0 0 16 16" aria-hidden="true"><text class="az-item-glyph" x="8" y="8" text-anchor="middle" dominant-baseline="central">${letter}</text></svg></div>`;
   }).join("");
 
   els.azRail.innerHTML = searchTopBtn + lettersHtml;
@@ -954,48 +972,148 @@ function bindEvents() {
     }
   });
 
-  // Floating Liquid Glass Client Filter Tabs with Elastic Glide
-  els.clientTabsInner.addEventListener("click", (ev) => {
-    const tab = ev.target.closest(".client-tab");
+  // Floating Liquid Glass Client Filter Tabs — Silky 120fps Glide + Direct Finger Drag
+  const activateClientTab = (tab, animate = true) => {
     if (!tab) return;
-    state.client = tab.dataset.client;
+    const nextClient = tab.dataset.client;
+    const changed = state.client !== nextClient;
+    state.client = nextClient;
     document.querySelectorAll(".client-tab").forEach((btn) => {
       const active = btn === tab;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
     });
-    positionClientThumb(tab, true);
-    renderCatalog();
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    positionClientThumb(tab, animate);
+    if (changed) {
+      triggerHaptic();
+      // Defer DOM re-render by 1 frame so the GPU Liquid Glass glide launches with zero jank
+      requestAnimationFrame(() => {
+        renderCatalog();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+  };
+
+  let dockDragging = false;
+  let dockDragMoved = false;
+  let dockStartX = 0;
+
+  const findTabAtClientX = (clientX) => {
+    const tabs = Array.from(els.clientTabsInner.querySelectorAll(".client-tab"));
+    let best = tabs[0];
+    let bestDist = Infinity;
+    for (const t of tabs) {
+      const r = t.getBoundingClientRect();
+      const dist = Math.abs(clientX - (r.left + r.width / 2));
+      if (dist < bestDist) {
+        bestDist = dist;
+        best = t;
+      }
+    }
+    return best;
+  };
+
+  els.clientTabsInner.addEventListener("pointerdown", (ev) => {
+    dockDragging = true;
+    dockDragMoved = false;
+    dockStartX = ev.clientX;
+    els.clientTabsInner.setPointerCapture?.(ev.pointerId);
   });
+
+  els.clientTabsInner.addEventListener("pointermove", (ev) => {
+    if (!dockDragging) return;
+    if (Math.abs(ev.clientX - dockStartX) > 6) {
+      dockDragMoved = true;
+    }
+    if (!dockDragMoved) return;
+
+    const containerRect = els.clientTabsInner.getBoundingClientRect();
+    const activeTab = findTabAtClientX(ev.clientX);
+    const { width } = getThumbMetrics(activeTab);
+    const rawLeft = ev.clientX - containerRect.left - width / 2;
+    const clampedLeft = Math.max(0, Math.min(containerRect.width - width, rawLeft));
+
+    els.clientThumb.classList.remove("is-animated", "is-gliding");
+    els.clientThumb.classList.add("is-ready", "is-dragging");
+    els.clientThumb.style.width = `${width}px`;
+    els.clientThumb.style.transform = `translate3d(${clampedLeft}px, 0, 0)`;
+
+    if (activeTab && activeTab.dataset.client !== state.client) {
+      state.client = activeTab.dataset.client;
+      document.querySelectorAll(".client-tab").forEach((btn) => {
+        const active = btn === activeTab;
+        btn.classList.toggle("is-active", active);
+        btn.setAttribute("aria-selected", String(active));
+      });
+      triggerHaptic();
+    }
+  });
+
+  const finishDockDrag = (ev) => {
+    if (!dockDragging) return;
+    dockDragging = false;
+    const targetTab = findTabAtClientX(ev.clientX);
+    els.clientThumb.classList.remove("is-dragging");
+    if (dockDragMoved) {
+      positionClientThumb(targetTab, true);
+      requestAnimationFrame(() => {
+        renderCatalog();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    } else if (targetTab) {
+      activateClientTab(targetTab, true);
+    }
+    dockDragMoved = false;
+  };
+
+  els.clientTabsInner.addEventListener("pointerup", finishDockDrag);
+  els.clientTabsInner.addEventListener("pointercancel", finishDockDrag);
 
   if (typeof ResizeObserver !== "undefined" && els.clientTabsInner) {
     const tabRo = new ResizeObserver(() => {
       const activeTab = els.clientTabsInner.querySelector(".client-tab.is-active");
-      if (activeTab) positionClientThumb(activeTab, false);
+      if (activeTab && !dockDragging) positionClientThumb(activeTab, false);
     });
     tabRo.observe(els.clientTabsInner);
   }
 
-  // Vertical A-Z # Rail: click & finger-drag scrubbing
+  // Vertical A-Z # Rail: Haptic Tick on EVERY Single Letter Crossed (A-Z + #)
+  let lastTouchedRailKey = "";
+
   const handleRailAtPoint = (clientX, clientY, smooth) => {
     const target = document.elementFromPoint(clientX, clientY);
     if (!target || !els.azRail.contains(target)) return;
     const btn = target.closest(".az-item");
-    if (!btn || btn.classList.contains("is-empty")) return;
+    if (!btn) return;
+
+    const key = btn.dataset.azAction || btn.dataset.azLetter || "";
+    if (!key) return;
+
+    // Trigger haptic feedback on EVERY distinct letter crossed (including empty letters)
+    if (key !== lastTouchedRailKey) {
+      lastTouchedRailKey = key;
+      triggerHaptic();
+    }
+
     if (btn.dataset.azAction === "top") {
       window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "instant" });
       els.searchInput.focus();
       return;
     }
-    if (btn.dataset.azLetter) {
-      scrollToLetter(btn.dataset.azLetter, smooth, true);
+
+    const letter = btn.dataset.azLetter;
+    if (letter) {
+      showAzBubble(letter);
+      if (!btn.classList.contains("is-empty")) {
+        scrollToLetter(letter, smooth, false);
+      }
     }
   };
 
   let isScrubbingRail = false;
   els.azRail.addEventListener("pointerdown", (ev) => {
     isScrubbingRail = true;
+    lastTouchedRailKey = "";
     els.azRail.setPointerCapture?.(ev.pointerId);
     handleRailAtPoint(ev.clientX, ev.clientY, true);
   });
@@ -1005,11 +1123,39 @@ function bindEvents() {
     handleRailAtPoint(ev.clientX, ev.clientY, false);
   });
 
+  // Explicit non-passive touch listeners for responsive iOS Safari rail scrubbing
+  els.azRail.addEventListener(
+    "touchstart",
+    (ev) => {
+      if (!ev.touches.length) return;
+      ev.preventDefault();
+      isScrubbingRail = true;
+      lastTouchedRailKey = "";
+      const t = ev.touches[0];
+      handleRailAtPoint(t.clientX, t.clientY, true);
+    },
+    { passive: false }
+  );
+
+  els.azRail.addEventListener(
+    "touchmove",
+    (ev) => {
+      if (!ev.touches.length) return;
+      ev.preventDefault();
+      const t = ev.touches[0];
+      handleRailAtPoint(t.clientX, t.clientY, false);
+    },
+    { passive: false }
+  );
+
   const endScrub = () => {
     isScrubbingRail = false;
+    lastTouchedRailKey = "";
   };
   els.azRail.addEventListener("pointerup", endScrub);
   els.azRail.addEventListener("pointercancel", endScrub);
+  els.azRail.addEventListener("touchend", endScrub);
+  els.azRail.addEventListener("touchcancel", endScrub);
 
   // Reset filters
   els.resetBtn.addEventListener("click", () => {
