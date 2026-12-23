@@ -156,7 +156,6 @@ const els = {
   azRail: document.getElementById("az-rail"),
   azIndicator: document.getElementById("az-indicator"),
   azIndicatorChar: document.getElementById("az-indicator-char"),
-  hapticProxy: document.getElementById("haptic-proxy"),
   popover: document.getElementById("import-popover"),
   popoverContent: document.getElementById("import-popover-content"),
   toast: document.getElementById("toast"),
@@ -167,30 +166,7 @@ const els = {
 let toastTimer = null;
 let indicatorTimer = null;
 let glideTimer = null;
-let lastHapticTime = 0;
-
-function triggerHaptic() {
-  const now = performance.now();
-  if (now - lastHapticTime < 14) return;
-  lastHapticTime = now;
-
-  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
-    try {
-      navigator.vibrate(10);
-    } catch {
-      // Ignore if blocked
-    }
-  }
-
-  // iOS Safari 17.4+ / 18 / 26 native Taptic Engine switch tick
-  if (els.hapticProxy) {
-    try {
-      els.hapticProxy.click();
-    } catch {
-      // Ignore if unsupported
-    }
-  }
-}
+let azBubbleOpticsReady = false;
 
 function getThumbMetrics(activeBtn) {
   const containerW = els.clientTabsInner?.clientWidth || 0;
@@ -334,10 +310,93 @@ function getFilteredPlugins() {
   });
 }
 
+function renderCardActionControl(p) {
+  const loonHref = buildLoonUrl(p.urls.loon);
+  const chevronSvg = `
+    <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4.5 6.5 8 10l3.5-3.5"></path>
+    </svg>
+  `;
+
+  // Loon tab: only single Loon import button, no dropdown
+  if (state.client === "loon") {
+    return `
+      <div class="import-control" data-stop-card>
+        <a class="import-primary" href="${escapeHtml(loonHref)}" title="一键导入到 Loon">导入</a>
+      </div>
+    `;
+  }
+
+  // Surge tab: only single Copy button, no dropdown
+  if (state.client === "surge") {
+    return `
+      <div class="import-control" data-stop-card>
+        <button
+          class="import-primary"
+          type="button"
+          data-copy-url="${escapeHtml(p.urls.surge || "")}"
+          data-copy-label="Surge 链接已复制"
+          title="复制 Surge 模块链接"
+        >复制</button>
+      </div>
+    `;
+  }
+
+  // QX tab: single Copy button; if .list exists, add dropdown showing ONLY QX 重写 & 分流
+  if (state.client === "qx") {
+    const hasList = Boolean(p.urls.list);
+    return `
+      <div class="import-control ${hasList ? "has-more" : ""}" data-stop-card>
+        <button
+          class="import-primary"
+          type="button"
+          data-copy-url="${escapeHtml(p.urls.qx || "")}"
+          data-copy-label="Quantumult X 重写链接已复制"
+          title="复制 Quantumult X 重写链接"
+        >复制</button>
+        ${
+          hasList
+            ? `<button
+                class="import-more-btn"
+                type="button"
+                data-popover-plugin="${escapeHtml(p.id)}"
+                data-popover-mode="qx"
+                aria-haspopup="menu"
+                aria-expanded="false"
+                aria-label="展开 Quantumult X 重写与分流"
+                title="展开 Quantumult X 重写与分流"
+              >${chevronSvg}</button>`
+            : ""
+        }
+      </div>
+    `;
+  }
+
+  // All tab: keep existing Loon import + multi-client dropdown
+  const hasMoreClients = Boolean(p.urls.surge || p.urls.qx || p.urls.list);
+  return `
+    <div class="import-control ${hasMoreClients ? "has-more" : ""}" data-stop-card>
+      <a class="import-primary" href="${escapeHtml(loonHref)}" title="一键导入到 Loon">导入</a>
+      ${
+        hasMoreClients
+          ? `<button
+              class="import-more-btn"
+              type="button"
+              data-popover-plugin="${escapeHtml(p.id)}"
+              data-popover-mode="all"
+              aria-haspopup="menu"
+              aria-expanded="false"
+              aria-label="展开更多客户端"
+              title="展开更多客户端"
+            >${chevronSvg}</button>`
+          : ""
+      }
+    </div>
+  `;
+}
+
 function renderPluginCard(p) {
   const author = resolveAuthor(p.author);
-  const loonHref = buildLoonUrl(p.urls.loon);
-  const hasMoreClients = Boolean(p.urls.surge || p.urls.qx || p.urls.list);
   const versionText = p.appVersion || "";
   const initialChar = (p.name || p.repo || "?").slice(0, 1);
 
@@ -390,30 +449,7 @@ function renderPluginCard(p) {
           <h2 class="card-title" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h2>
           ${versionText ? `<div class="card-version">${escapeHtml(versionText)}</div>` : ""}
         </div>
-        <div class="import-control ${hasMoreClients ? "has-more" : ""}" data-stop-card>
-          <a
-            class="import-primary"
-            href="${escapeHtml(loonHref)}"
-            title="一键导入到 Loon"
-          >导入</a>
-          ${
-            hasMoreClients
-              ? `<button
-                  class="import-more-btn"
-                  type="button"
-                  data-popover-plugin="${escapeHtml(p.id)}"
-                  aria-haspopup="menu"
-                  aria-expanded="false"
-                  aria-label="展开更多客户端"
-                  title="展开更多客户端"
-                >
-                  <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                    <path d="M4.5 6.5 8 10l3.5-3.5"></path>
-                  </svg>
-                </button>`
-              : ""
-          }
-        </div>
+        ${renderCardActionControl(p)}
       </div>
 
       <p class="card-desc">${escapeHtml(p.desc || "暂无说明")}</p>
@@ -456,32 +492,42 @@ function highlightRailLetter(letter) {
   });
 }
 
-function showAzBubble(letter) {
+function showAzBubble(letter, centerY = null) {
   els.azIndicatorChar.textContent = letter;
-  const targetBtn = els.azRail.querySelector(`[data-az-letter="${letter}"]`);
-  if (targetBtn) {
-    const rect = targetBtn.getBoundingClientRect();
-    const centerY = rect.top + rect.height / 2;
-    els.azIndicator.style.top = `${centerY.toFixed(1)}px`;
+  let y = centerY;
+  if (y === null) {
+    const targetBtn = els.azRail.querySelector(`[data-az-letter="${letter}"]`);
+    if (targetBtn) {
+      const rect = targetBtn.getBoundingClientRect();
+      y = rect.top + rect.height / 2;
+    }
   }
-  els.azIndicator.hidden = false;
-  refreshSurfaceOptics(els.azIndicator);
+  if (y !== null) {
+    els.azIndicator.style.transform = `translate3d(0, ${(y - 17).toFixed(1)}px, 0)`;
+  }
+  if (els.azIndicator.hidden) {
+    els.azIndicator.hidden = false;
+    if (!azBubbleOpticsReady) {
+      azBubbleOpticsReady = true;
+      refreshSurfaceOptics(els.azIndicator);
+    }
+  }
   clearTimeout(indicatorTimer);
   indicatorTimer = setTimeout(() => {
     els.azIndicator.hidden = true;
-  }, 650);
+  }, 550);
 }
 
-function scrollToLetter(letter, smooth = true, withHaptic = false) {
+function scrollToLetter(letter, smooth = true) {
   const groupEl = document.getElementById(`group-${letter === "#" ? "hash" : letter}`);
   if (!groupEl) return;
-  const changed = state.activeLetter !== letter;
-  if (withHaptic && changed) {
-    triggerHaptic();
-  }
   highlightRailLetter(letter);
-  showAzBubble(letter);
-  groupEl.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
+  const top = Math.max(0, groupEl.offsetTop - 74);
+  if (smooth) {
+    window.scrollTo({ top, behavior: "smooth" });
+  } else {
+    window.scrollTo(0, top);
+  }
 }
 
 function syncActiveLetterOnScroll() {
@@ -566,7 +612,7 @@ function closePopover() {
   els.popover.hidden = true;
 }
 
-function openPopover(pluginId, anchorBtn) {
+function openPopover(pluginId, anchorBtn, mode = "all") {
   if (state.activePopoverPluginId === pluginId && !els.popover.hidden) {
     closePopover();
     return;
@@ -581,48 +627,74 @@ function openPopover(pluginId, anchorBtn) {
   anchorBtn.setAttribute("aria-expanded", "true");
 
   const rows = [];
-  if (p.urls.loon) {
-    rows.push(`
-      <div class="popover-row">
-        <a class="popover-action" href="${escapeHtml(buildLoonUrl(p.urls.loon))}" role="menuitem">
-          <span>Loon 一键导入</span>
-          <span class="popover-sub">.plugin</span>
-        </a>
-      </div>
-    `);
-  }
-  if (p.urls.surge) {
-    rows.push(`
-      <div class="popover-row">
-        <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.surge)}" data-copy-label="Surge 链接已复制" role="menuitem">
-          <span>Surge 复制链接</span>
-          <span class="popover-sub">.sgmodule</span>
-        </button>
-      </div>
-    `);
-  }
-  if (p.urls.qx) {
-    rows.push(`
-      <div class="popover-row">
-        <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.qx)}" data-copy-label="QX 链接已复制" role="menuitem">
-          <span>QX 复制链接</span>
-          <span class="popover-sub">.snippet</span>
-        </button>
-      </div>
-    `);
-  }
-  if (p.urls.list) {
-    rows.push(`
-      <div class="popover-row">
-        <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.list)}" data-copy-label="Quantumult X 分流链接已复制" role="menuitem">
-          <span>Quantumult X 分流</span>
-          <span class="popover-sub">.list</span>
-        </button>
-      </div>
-    `);
+  let heading = "适配客户端";
+
+  if (mode === "qx") {
+    heading = "Quantumult X";
+    if (p.urls.qx) {
+      rows.push(`
+        <div class="popover-row">
+          <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.qx)}" data-copy-label="Quantumult X 重写链接已复制" role="menuitem">
+            <span>Quantumult X 重写</span>
+            <span class="popover-sub">.snippet</span>
+          </button>
+        </div>
+      `);
+    }
+    if (p.urls.list) {
+      rows.push(`
+        <div class="popover-row">
+          <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.list)}" data-copy-label="Quantumult X 分流链接已复制" role="menuitem">
+            <span>Quantumult X 分流</span>
+            <span class="popover-sub">.list</span>
+          </button>
+        </div>
+      `);
+    }
+  } else {
+    if (p.urls.loon) {
+      rows.push(`
+        <div class="popover-row">
+          <a class="popover-action" href="${escapeHtml(buildLoonUrl(p.urls.loon))}" role="menuitem">
+            <span>Loon 一键导入</span>
+            <span class="popover-sub">.plugin</span>
+          </a>
+        </div>
+      `);
+    }
+    if (p.urls.surge) {
+      rows.push(`
+        <div class="popover-row">
+          <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.surge)}" data-copy-label="Surge 链接已复制" role="menuitem">
+            <span>Surge 复制链接</span>
+            <span class="popover-sub">.sgmodule</span>
+          </button>
+        </div>
+      `);
+    }
+    if (p.urls.qx) {
+      rows.push(`
+        <div class="popover-row">
+          <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.qx)}" data-copy-label="QX 链接已复制" role="menuitem">
+            <span>QX 复制链接</span>
+            <span class="popover-sub">.snippet</span>
+          </button>
+        </div>
+      `);
+    }
+    if (p.urls.list) {
+      rows.push(`
+        <div class="popover-row">
+          <button class="popover-action" type="button" data-copy-url="${escapeHtml(p.urls.list)}" data-copy-label="Quantumult X 分流链接已复制" role="menuitem">
+            <span>Quantumult X 分流</span>
+            <span class="popover-sub">.list</span>
+          </button>
+        </div>
+      `);
+    }
   }
 
-  els.popoverContent.innerHTML = `<div class="popover-heading">适配客户端</div>${rows.join("")}`;
+  els.popoverContent.innerHTML = `<div class="popover-heading">${heading}</div>${rows.join("")}`;
   els.popover.hidden = false;
   refreshSurfaceOptics(els.popover);
 
@@ -985,7 +1057,6 @@ function bindEvents() {
     });
     positionClientThumb(tab, animate);
     if (changed) {
-      triggerHaptic();
       // Defer DOM re-render by 1 frame so the GPU Liquid Glass glide launches with zero jank
       requestAnimationFrame(() => {
         renderCatalog();
@@ -1045,7 +1116,6 @@ function bindEvents() {
         btn.classList.toggle("is-active", active);
         btn.setAttribute("aria-selected", String(active));
       });
-      triggerHaptic();
     }
   });
 
@@ -1077,62 +1147,81 @@ function bindEvents() {
     tabRo.observe(els.clientTabsInner);
   }
 
-  // Vertical A-Z # Rail: Haptic Tick on EVERY Single Letter Crossed (A-Z + #)
-  let lastTouchedRailKey = "";
+  // Vertical A-Z # Rail — Zero-Lag O(1) Math Scrubbing (No elementFromPoint / Layout Thrashing)
+  let isScrubbingRail = false;
+  let railItems = [];
+  let railTop = 0;
+  let railHeight = 0;
+  let lastRailIdx = -1;
+  let pendingRailY = null;
+  let railRafId = 0;
 
-  const handleRailAtPoint = (clientX, clientY, smooth) => {
-    const target = document.elementFromPoint(clientX, clientY);
-    if (!target || !els.azRail.contains(target)) return;
-    const btn = target.closest(".az-item");
-    if (!btn) return;
+  const cacheRailMetrics = () => {
+    railItems = Array.from(els.azRail.querySelectorAll(".az-item"));
+    const rect = els.azRail.getBoundingClientRect();
+    railTop = rect.top;
+    railHeight = rect.height || 1;
+  };
 
-    const key = btn.dataset.azAction || btn.dataset.azLetter || "";
-    if (!key) return;
+  const applyRailAtY = (clientY, smooth) => {
+    const count = railItems.length;
+    if (!count) return;
+    const ratio = (clientY - railTop) / railHeight;
+    const idx = Math.max(0, Math.min(count - 1, Math.floor(ratio * count)));
+    if (idx === lastRailIdx) return;
+    lastRailIdx = idx;
 
-    // Trigger haptic feedback on EVERY distinct letter crossed (including empty letters)
-    if (key !== lastTouchedRailKey) {
-      lastTouchedRailKey = key;
-      triggerHaptic();
-    }
+    const item = railItems[idx];
+    if (!item) return;
 
-    if (btn.dataset.azAction === "top") {
+    if (item.dataset.azAction === "top") {
+      els.azIndicator.hidden = true;
       window.scrollTo({ top: 0, behavior: smooth ? "smooth" : "instant" });
-      els.searchInput.focus();
+      if (smooth) els.searchInput.focus();
       return;
     }
 
-    const letter = btn.dataset.azLetter;
-    if (letter) {
-      showAzBubble(letter);
-      if (!btn.classList.contains("is-empty")) {
-        scrollToLetter(letter, smooth, false);
-      }
+    const letter = item.dataset.azLetter;
+    if (!letter) return;
+
+    const itemCenterY = railTop + ((idx + 0.5) / count) * railHeight;
+    showAzBubble(letter, itemCenterY);
+    if (!item.classList.contains("is-empty")) {
+      scrollToLetter(letter, smooth);
     }
   };
 
-  let isScrubbingRail = false;
-  els.azRail.addEventListener("pointerdown", (ev) => {
-    isScrubbingRail = true;
-    lastTouchedRailKey = "";
-    els.azRail.setPointerCapture?.(ev.pointerId);
-    handleRailAtPoint(ev.clientX, ev.clientY, true);
-  });
+  const scheduleRailMove = (clientY) => {
+    pendingRailY = clientY;
+    if (railRafId) return;
+    railRafId = requestAnimationFrame(() => {
+      railRafId = 0;
+      if (pendingRailY !== null && isScrubbingRail) {
+        applyRailAtY(pendingRailY, false);
+      }
+    });
+  };
 
-  els.azRail.addEventListener("pointermove", (ev) => {
-    if (!isScrubbingRail) return;
-    handleRailAtPoint(ev.clientX, ev.clientY, false);
-  });
+  const endScrub = () => {
+    isScrubbingRail = false;
+    lastRailIdx = -1;
+    pendingRailY = null;
+    if (railRafId) {
+      cancelAnimationFrame(railRafId);
+      railRafId = 0;
+    }
+  };
 
-  // Explicit non-passive touch listeners for responsive iOS Safari rail scrubbing
+  // Touch path (iOS / Android) — single clean handler, no double firing with pointer events
   els.azRail.addEventListener(
     "touchstart",
     (ev) => {
       if (!ev.touches.length) return;
       ev.preventDefault();
       isScrubbingRail = true;
-      lastTouchedRailKey = "";
-      const t = ev.touches[0];
-      handleRailAtPoint(t.clientX, t.clientY, true);
+      lastRailIdx = -1;
+      cacheRailMetrics();
+      applyRailAtY(ev.touches[0].clientY, true);
     },
     { passive: false }
   );
@@ -1140,22 +1229,37 @@ function bindEvents() {
   els.azRail.addEventListener(
     "touchmove",
     (ev) => {
-      if (!ev.touches.length) return;
+      if (!isScrubbingRail || !ev.touches.length) return;
       ev.preventDefault();
-      const t = ev.touches[0];
-      handleRailAtPoint(t.clientX, t.clientY, false);
+      scheduleRailMove(ev.touches[0].clientY);
     },
     { passive: false }
   );
 
-  const endScrub = () => {
-    isScrubbingRail = false;
-    lastTouchedRailKey = "";
-  };
-  els.azRail.addEventListener("pointerup", endScrub);
-  els.azRail.addEventListener("pointercancel", endScrub);
   els.azRail.addEventListener("touchend", endScrub);
   els.azRail.addEventListener("touchcancel", endScrub);
+
+  // Mouse / pen path (desktop)
+  els.azRail.addEventListener("pointerdown", (ev) => {
+    if (ev.pointerType === "touch") return;
+    isScrubbingRail = true;
+    lastRailIdx = -1;
+    cacheRailMetrics();
+    els.azRail.setPointerCapture?.(ev.pointerId);
+    applyRailAtY(ev.clientY, true);
+  });
+
+  els.azRail.addEventListener("pointermove", (ev) => {
+    if (!isScrubbingRail || ev.pointerType === "touch") return;
+    scheduleRailMove(ev.clientY);
+  });
+
+  els.azRail.addEventListener("pointerup", (ev) => {
+    if (ev.pointerType !== "touch") endScrub();
+  });
+  els.azRail.addEventListener("pointercancel", (ev) => {
+    if (ev.pointerType !== "touch") endScrub();
+  });
 
   // Reset filters
   els.resetBtn.addEventListener("click", () => {
@@ -1172,12 +1276,19 @@ function bindEvents() {
     renderCatalog();
   });
 
-  // Sections delegation: card click vs popover vs author/import links
+  // Sections delegation: card click vs popover vs direct copy vs author/import links
   els.sections.addEventListener("click", (ev) => {
     const moreBtn = ev.target.closest("[data-popover-plugin]");
     if (moreBtn) {
       ev.stopPropagation();
-      openPopover(moreBtn.dataset.popoverPlugin, moreBtn);
+      openPopover(moreBtn.dataset.popoverPlugin, moreBtn, moreBtn.dataset.popoverMode || "all");
+      return;
+    }
+
+    const copyBtn = ev.target.closest("[data-copy-url]");
+    if (copyBtn) {
+      ev.stopPropagation();
+      copyText(copyBtn.dataset.copyUrl, copyBtn.dataset.copyLabel || "链接已复制");
       return;
     }
 
