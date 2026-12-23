@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T14:28:51Z",
+  "generatedAt": "2026-12-23T18:53:38Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 27,
@@ -16,10 +16,10 @@
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
       "loonVersion": "3.5.3(1014)",
-      "appVersion": "",
+      "appVersion": "V6.63.0",
       "original": "",
-      "updatedAt": "2026-12-23T14:27:28Z",
-      "tgPostUrl": "",
+      "updatedAt": "2026-12-23T14:53:55+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/72",
       "clients": [
         "loon",
         "surge",
@@ -120,6 +120,7 @@
       "files": [
         "Damai.js",
         "Damai.plugin",
+        "IMG_2671.png",
         "README.md"
       ],
       "arguments": [
@@ -177,6 +178,7 @@
         "list": null
       },
       "files": [
+        "5D30B22E-E4B6-468B-8F00-E40E47EFF421.png",
         "Dianping-Feed.js",
         "Dianping-Halo.js",
         "Dianping-Home.js",
@@ -295,6 +297,7 @@
       "files": [
         "Fliggy.js",
         "Fliggy.plugin",
+        "IMG_2676.png",
         "README.md"
       ],
       "arguments": [],
@@ -634,6 +637,7 @@
         "list": null
       },
       "files": [
+        "IMG_2677.png",
         "Jin Jiang Hotels.js",
         "Jin Jiang Hotels.plugin",
         "Jin Jiang Hotels.sgmodule",
