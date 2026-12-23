@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#fafafc" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0b0b0d" media="(prefers-color-scheme: dark)" />
+  <title>杏九 · XinG9の仓库</title>
+  <meta name="description" content="XinG9の仓库 — Loon / Surge / Quantumult X 去广告与界面精简插件索引，支持一键导入。" />
+  <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/135184236?v=4" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Hidden SVG optical refraction filters dynamically populated by liquid-glass.js -->
+  <svg class="lg-svg-defs" aria-hidden="true" width="0" height="0" focusable="false">
+    <defs id="lg-filter-defs"></defs>
+  </svg>
+
+  <!-- Minimal top header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#/" aria-label="返回插件首页">
+        <img
+          class="brand-avatar"
+          src="https://avatars.githubusercontent.com/u/135184236?v=4"
+          alt="杏九"
+          width="36"
+          height="36"
+          referrerpolicy="no-referrer"
+        />
+        <div class="brand-text">
+          <span class="brand-name">杏九</span>
+          <span class="brand-sub">XinG9の仓库</span>
+        </div>
+      </a>
+
+      <nav class="header-links" aria-label="外部链接与外观">
+        <a
+          class="header-link"
+          href="https://github.com/xingjiu29"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="GitHub 主页"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+        <a
+          class="header-link"
+          href="https://t.me/XinG9102"
+          target="_blank"
+          rel="noopener noreferrer"
+          title="Telegram 频道"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="M20.665 3.717 2.935 10.554c-1.21.486-1.203 1.161-.222 1.462l4.552 1.42 10.532-6.645c.498-.303.953-.14.579.192l-8.533 7.701h-.002l.002.001-.314 4.692c.46 0 .663-.211.921-.46l2.211-2.15 4.599 3.397c.848.467 1.457.227 1.668-.785l3.019-14.228c.309-1.239-.473-1.8-1.282-1.434Z" />
+          </svg>
+          <span>频道</span>
+        </a>
+        <button
+          id="theme-toggle"
+          class="icon-btn"
+          type="button"
+          aria-label="切换浅色或深色外观"
+          title="切换外观"
+        >
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Catalog View -->
+  <main id="catalog-view" class="catalog-view">
+    <!-- Crystal-Clear Floating True Liquid Glass Search Capsule -->
+    <div class="search-dock-sticky" role="search">
+      <div class="container search-dock-inner">
+        <div
+          class="lg-surface lg-search-capsule"
+          data-lg-id="search-capsule"
+          data-lg-strength="20"
+          data-lg-bevel="0.30"
+        >
+          <div class="lg-rim" aria-hidden="true"></div>
+          <div class="lg-specular" aria-hidden="true"></div>
+          <div class="lg-content lg-search-field">
+            <svg class="lg-search-icon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.8"></circle>
+              <path d="m20 20-3.9-3.9"></path>
+            </svg>
+            <input
+              id="search-input"
+              class="lg-input"
+              type="search"
+              autocomplete="off"
+              autocorrect="off"
+              spellcheck="false"
+              placeholder="搜索名称"
+              aria-label="搜索插件"
+            />
+            <button
+              id="search-clear"
+              class="lg-clear-btn"
+              type="button"
+              aria-label="清空搜索"
+              hidden
+            >
+              <svg viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <path d="M4.5 4.5l7 7M11.5 4.5l-7 7"></path>
+              </svg>
+            </button>
+            <kbd class="lg-kbd" aria-hidden="true">/</kbd>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Grouped A-Z & # Plugin List -->
+    <section class="container catalog-section" aria-label="插件列表">
+      <div id="plugin-sections" class="plugin-sections"></div>
+      <div id="empty-state" class="empty-state" hidden>
+        <p class="empty-title">没有找到匹配的插件</p>
+        <p class="empty-sub">换个关键词，或切换底部的客户端分类试试。</p>
+        <button id="reset-filters-btn" class="text-btn" type="button">重置筛选</button>
+      </div>
+    </section>
+
+    <!-- Vertical Right-Edge A-Z # Index Rail -->
+    <nav id="az-rail" class="az-rail" aria-label="A-Z 字母索引"></nav>
+    <div id="az-indicator" class="lg-surface az-indicator" data-lg-id="az-bubble" data-lg-strength="18" data-lg-bevel="0.45" aria-hidden="true" hidden>
+      <div class="lg-rim" aria-hidden="true"></div>
+      <span id="az-indicator-char" class="lg-content">A</span>
+    </div>
+
+    <!-- Floating Bottom Crystal-Clear True Liquid Glass Icon Dock -->
+    <div class="client-dock-fixed" aria-label="客户端分类筛选">
+      <div
+        class="lg-surface lg-client-dock"
+        data-lg-id="client-tabs"
+        data-lg-strength="24"
+        data-lg-bevel="0.34"
+        role="tablist"
+      >
+        <div class="lg-rim" aria-hidden="true"></div>
+        <div class="lg-specular" aria-hidden="true"></div>
+        <div class="lg-content client-tabs-inner">
+          <div id="client-tab-thumb" class="client-tab-thumb" aria-hidden="true"></div>
+
+          <!-- 全部 (All): Crisp 2x2 Rounded Grid -->
+          <button
+            class="client-tab is-active"
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-label="全部插件"
+            title="全部"
+            data-client="all"
+          >
+            <svg class="dock-icon" viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <rect x="3.5" y="3.5" width="7.2" height="7.2" rx="2"></rect>
+              <rect x="13.3" y="3.5" width="7.2" height="7.2" rx="2"></rect>
+              <rect x="3.5" y="13.3" width="7.2" height="7.2" rx="2"></rect>
+              <rect x="13.3" y="13.3" width="7.2" height="7.2" rx="2"></rect>
+            </svg>
+          </button>
+
+          <!-- Loon: Official Plump Hot-Air Balloon (Monochrome) -->
+          <button
+            class="client-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-label="Loon 插件"
+            title="Loon"
+            data-client="loon"
+          >
+            <svg class="dock-icon" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+              <path d="M12 2.2c-4.3 0-7.2 3.05-7.2 6.95 0 3.65 2.75 6.65 5.35 8.15.55.32 1.15.48 1.85.48s1.3-.16 1.85-.48c2.6-1.5 5.35-4.5 5.35-8.15 0-3.9-2.9-6.95-7.2-6.95Z"></path>
+              <path d="M10.45 19.3h3.1c.48 0 .82.46.67.92l-.26.82a1.05 1.05 0 0 1-1 .73h-1.92a1.05 1.05 0 0 1-1-.73l-.26-.82a.7.7 0 0 1 .67-.92Z"></path>
+            </svg>
+          </button>
+
+          <!-- Surge: Official 5-Bar Waveform Logo (Monochrome) -->
+          <button
+            class="client-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-label="Surge 模块"
+            title="Surge"
+            data-client="surge"
+          >
+            <svg class="dock-icon" viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+              <rect x="3.5" y="12.6" width="2.35" height="4.4" rx="1.175"></rect>
+              <rect x="7.15" y="8.7" width="2.35" height="10.8" rx="1.175"></rect>
+              <rect x="10.82" y="5.4" width="2.35" height="13.2" rx="1.175"></rect>
+              <rect x="14.5" y="4.3" width="2.35" height="10.6" rx="1.175"></rect>
+              <rect x="18.15" y="6.8" width="2.35" height="4.4" rx="1.175"></rect>
+            </svg>
+          </button>
+
+          <!-- Quantumult X: Exact Official 3-Blade Geometric Logo (Monochrome, 120° Rotational Symmetry) -->
+          <button
+            class="client-tab"
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-label="Quantumult X 重写"
+            title="Quantumult X"
+            data-client="qx"
+          >
+            <svg class="dock-icon" viewBox="0 0 24 24" width="21" height="21" fill="currentColor" aria-hidden="true">
+              <polygon points="12,13.6 10.4,6.2 12.1,3.1 16.3,10.1"></polygon>
+              <polygon points="12,13.6 19.2,15.9 21.0,18.9 12.9,19.1"></polygon>
+              <polygon points="12,13.6 6.4,18.7 2.9,18.8 6.8,11.6"></polygon>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Dedicated Plugin Detail View (#/plugin/<repo>) -->
+  <main id="detail-view" class="detail-view" hidden>
+    <div class="container detail-container">
+      <div class="detail-topbar">
+        <a id="detail-back" class="back-icon-btn" href="#/" aria-label="返回全部插件" title="返回">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12.5 15.5 7 10l5.5-5.5"></path>
+          </svg>
+        </a>
+        <a id="detail-repo-link" class="repo-external-link" href="#" target="_blank" rel="noopener noreferrer">
+          <span>在 GitHub 查看仓库</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 3h7v7M13 3 6.5 9.5"></path>
+          </svg>
+        </a>
+      </div>
+
+      <article id="detail-body" class="detail-body"></article>
+    </div>
+  </main>
+
+  <!-- Crystal-Clear Liquid Glass Popover for Multi-Client Import -->
+  <div id="import-popover" class="lg-surface import-popover" data-lg-id="import-popover" data-lg-strength="18" data-lg-bevel="0.22" role="menu" hidden>
+    <div class="lg-rim" aria-hidden="true"></div>
+    <div class="lg-specular" aria-hidden="true"></div>
+    <div id="import-popover-content" class="lg-content"></div>
+  </div>
+
+  <!-- Minimal Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span id="footer-sync-info">数据同步自 GitHub · xingjiu29</span>
+      <div class="footer-links">
+        <a href="https://github.com/xingjiu29" target="_blank" rel="noopener noreferrer">github.com/xingjiu29</a>
+        <span aria-hidden="true">·</span>
+        <a href="https://t.me/XinG9102" target="_blank" rel="noopener noreferrer">t.me/XinG9102</a>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
