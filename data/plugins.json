@@ -1,5 +1,5 @@
 {
-    "generatedAt":  "2026-12-23T05:38:17Z",
+    "generatedAt":  "2026-12-23T07:57:24Z",
     "owner":  "xingjiu29",
     "telegram":  "https://t.me/XinG9102",
     "count":  26,
@@ -187,6 +187,7 @@
                                      "waimai-guide.ele.me",
                                      "poplayer.template.alibaba.com"
                                  ],
+                        "appVersion":  "V10.70.0",
                         "tgPostUrl":  "https://t.me/XinG9102/39"
                     },
                     {
@@ -240,6 +241,7 @@
                         "mitm":  [
                                      "acs-m.freshippo.com"
                                  ],
+                        "appVersion":  "V8.14.0",
                         "tgPostUrl":  "https://t.me/XinG9102/45"
                     },
                     {
@@ -327,6 +329,7 @@
                                      "map.kfc.com.cn",
                                      "aiagent.kfc.com.cn"
                                  ],
+                        "appVersion":  "V6.41.0",
                         "tgPostUrl":  "https://t.me/XinG9102/69"
                     },
                     {
@@ -418,6 +421,7 @@
                                      "capisk.lkcoffee.com",
                                      "ecapi.lkcoffee.com"
                                  ],
+                        "appVersion":  "V5.6.27",
                         "tgPostUrl":  "https://t.me/XinG9102/66"
                     },
                     {
@@ -881,6 +885,7 @@
                                      "www.zhihu.com",
                                      "billboard-er.zhihu.com"
                                  ],
+                        "appVersion":  "V11.20.0",
                         "tgPostUrl":  "https://t.me/XinG9102/63"
                     },
                     {
@@ -1045,6 +1050,7 @@
                                      "portal-portm.meituan.com",
                                      "mapi.dianping.com"
                                  ],
+                        "appVersion":  "V9.85.0",
                         "tgPostUrl":  "https://t.me/XinG9102/65"
                     },
                     {
@@ -1412,6 +1418,7 @@
                                      "dorangesource.alicdn.com",
                                      "activity.youku.com"
                                  ],
+                        "appVersion":  "V11.2.31",
                         "tgPostUrl":  "https://t.me/XinG9102/64"
                     },
                     {
@@ -1501,6 +1508,7 @@
                                      "digital.hilton.com.cn",
                                      "sdk.iad-05.braze.com"
                                  ],
+                        "appVersion":  "V2.22.2",
                         "tgPostUrl":  "https://t.me/XinG9102/61"
                     },
                     {
@@ -1599,6 +1607,7 @@
                                      "sensors-ma.bestwehotel.com",
                                      "agents.bestwehotel.com"
                                  ],
+                        "appVersion":  "V6.4.1",
                         "tgPostUrl":  "https://t.me/XinG9102/60"
                     },
                     {
@@ -1709,6 +1718,7 @@
                                      "api2.yaduo.com",
                                      "user-gateway.yaduo.com"
                                  ],
+                        "appVersion":  "V4.17.0",
                         "tgPostUrl":  "https://t.me/XinG9102/59"
                     },
                     {
@@ -1838,6 +1848,7 @@
                                      "res-pub.huazhu.com",
                                      "callback.huazhu.com"
                                  ],
+                        "appVersion":  "V9.50.0",
                         "tgPostUrl":  "https://t.me/XinG9102/58"
                     },
                     {
@@ -1874,6 +1885,7 @@
                         "mitm":  [
                                      "bff.starbucks.com.cn"
                                  ],
+                        "appVersion":  "V10.33.3",
                         "tgPostUrl":  "https://t.me/XinG9102/57"
                     },
                     {
@@ -1911,6 +1923,7 @@
                         "mitm":  [
                                      "api.mcd.cn"
                                  ],
+                        "appVersion":  "V7.0.48.0",
                         "tgPostUrl":  "https://t.me/XinG9102/56"
                     },
                     {
@@ -1960,6 +1973,7 @@
                         "mitm":  [
                                      "api-hyper.walmartmobile.cn"
                                  ],
+                        "appVersion":  "V1.32.0",
                         "tgPostUrl":  "https://t.me/XinG9102/55"
                     },
                     {
@@ -2005,6 +2019,7 @@
                                      "sns.umetrip.com",
                                      "appmsg.umetrip.com"
                                  ],
+                        "appVersion":  "V8.6.7",
                         "tgPostUrl":  "https://t.me/XinG9102/6"
                     },
                     {
@@ -2109,6 +2124,7 @@
                                      "waimai-guide.ele.me",
                                      "poplayer.template.alibaba.com"
                                  ],
+                        "appVersion":  "V15.95.0",
                         "tgPostUrl":  "https://t.me/XinG9102/54"
                     },
                     {
@@ -2189,6 +2205,7 @@
                         "mitm":  [
                                      "mapi.dianping.com"
                                  ],
+                        "appVersion":  "V11.77.3",
                         "tgPostUrl":  "https://t.me/XinG9102/53"
                     },
                     {
@@ -2225,6 +2242,7 @@
                         "mitm":  [
                                      "api-sams.walmartmobile.cn"
                                  ],
+                        "appVersion":  "V5.0.157",
                         "tgPostUrl":  "https://t.me/XinG9102/49"
                     },
                     {
@@ -2283,6 +2301,7 @@
                                      "guide-acs.m.taobao.com",
                                      "*.gds.alibabadns.com"
                                  ],
+                        "appVersion":  "V9.0.40",
                         "tgPostUrl":  "https://t.me/XinG9102/46"
                     },
                     {
@@ -2319,6 +2338,7 @@
                         "mitm":  [
                                      "capps.three.com.hk"
                                  ],
+                        "appVersion":  "V3.8.6",
                         "tgPostUrl":  "https://t.me/XinG9102/43"
                     },
                     {
@@ -2356,6 +2376,7 @@
                                      "superapp.kiwa-tech.com",
                                      "superapp-public.kiwa-tech.com"
                                  ],
+                        "appVersion":  "V9.11.3",
                         "tgPostUrl":  "https://t.me/XinG9102/37"
                     },
                     {
@@ -2392,6 +2413,7 @@
                         "mitm":  [
                                      "acs.m.taobao.com"
                                  ],
+                        "appVersion":  "V10.0.15.101",
                         "tgPostUrl":  "https://t.me/XinG9102/32"
                     },
                     {
@@ -2471,6 +2493,7 @@
                                      "h5.meruki.cn",
                                      "web.doorzo.cn"
                                  ],
+                        "appVersion":  "V2.1.14",
                         "tgPostUrl":  "https://t.me/XinG9102/31"
                     },
                     {
@@ -2507,6 +2530,7 @@
                                      "sjapi-app.aihuishou.com",
                                      "sjapi-h5.aihuishou.com"
                                  ],
+                        "appVersion":  "V3.51.2",
                         "tgPostUrl":  "https://t.me/XinG9102/30"
                     },
                     {
@@ -2548,6 +2572,7 @@
                                      "localization.fd-api.com",
                                      "*.fd-api.com"
                                  ],
+                        "appVersion":  "V26.44.0",
                         "tgPostUrl":  "https://t.me/XinG9102/14"
                     },
                     {
@@ -2584,6 +2609,7 @@
                         "mitm":  [
                                      "app.dewu.com"
                                  ],
+                        "appVersion":  "V6.3.7",
                         "tgPostUrl":  "https://t.me/XinG9102/17"
                     }
                 ]

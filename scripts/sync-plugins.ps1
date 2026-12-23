@@ -26,11 +26,16 @@ for ($page = 0; $page -lt 15; $page++) {
     $cleanTxt = ($txtMatch.Groups[1].Value -replace '<br\s*/?>', "`n" -replace '<[^>]+>', '' -replace '&nbsp;', ' ' -replace '&amp;', '&').Trim()
     $decoded = [System.Uri]::UnescapeDataString($block)
     $repoHits = @([regex]::Matches($decoded, "$owner/([A-Za-z0-9_.-]+)") | ForEach-Object { $_.Groups[1].Value.ToLower() } | Select-Object -Unique)
+    $isDylib = ($decoded -match '\.dylib') -and -not ($decoded -match '\.plugin')
+    $verMatch = [regex]::Match($cleanTxt, '(?:版本\s*)?[Vv]\s*(\d+(?:\.\d+)+)')
+    $appVer = if ($verMatch.Success) { "V" + $verMatch.Groups[1].Value } else { "" }
     $tgPosts += [PSCustomObject]@{
-      id        = $id
-      datetime  = $dtMatch.Groups[1].Value
-      firstLine = ($cleanTxt -split "`n")[0].Trim().ToLower()
-      repos     = $repoHits
+      id         = $id
+      datetime   = $dtMatch.Groups[1].Value
+      firstLine  = ($cleanTxt -split "`n")[0].Trim().ToLower()
+      repos      = $repoHits
+      appVersion = $appVer
+      isDylib    = $isDylib
     }
   }
 
@@ -135,14 +140,20 @@ foreach ($r in $repos) {
   $aliases = @($coreName, $repoLower)
   if ($tgAliases.ContainsKey($repoLower)) { $aliases += $tgAliases[$repoLower] }
 
-  $tgMatch = $tgPosts | Where-Object { $_.repos -contains $repoLower } | Select-Object -First 1
-  if (-not $tgMatch) {
-    $tgMatch = $tgPosts | Where-Object {
+  $pluginPosts = $tgPosts | Where-Object { -not $_.isDylib }
+  $repoMatches = @($pluginPosts | Where-Object { $_.repos -contains $repoLower })
+  $tgMatch = $repoMatches | Where-Object { $_.appVersion } | Select-Object -First 1
+  if (-not $tgMatch) { $tgMatch = $repoMatches | Select-Object -First 1 }
+  if (-not $tgMatch -or -not $tgMatch.appVersion) {
+    $titleMatches = @($pluginPosts | Where-Object {
       $fl = $_.firstLine
       $hit = $false
       foreach ($a in $aliases) { if ($a -and $fl.Contains($a)) { $hit = $true; break } }
       $hit
-    } | Select-Object -First 1
+    })
+    $titleWithVer = $titleMatches | Where-Object { $_.appVersion } | Select-Object -First 1
+    if ($titleWithVer) { $tgMatch = $titleWithVer }
+    elseif (-not $tgMatch) { $tgMatch = $titleMatches | Select-Object -First 1 }
   }
 
   $plugins += [PSCustomObject]@{
@@ -157,6 +168,7 @@ foreach ($r in $repos) {
     tag         = if ($meta['tag']) { $meta['tag'] } else { "去广告" }
     homepage    = if ($meta['homepage']) { $meta['homepage'] } else { $telegram }
     loonVersion = if ($meta['loon_version']) { $meta['loon_version'] } else { "" }
+    appVersion  = if ($tgMatch -and $tgMatch.appVersion) { $tgMatch.appVersion } else { "" }
     original    = if ($meta['original']) { $meta['original'] } else { "" }
     updatedAt   = if ($tgMatch) { $tgMatch.datetime } else { $r.pushed_at }
     tgPostUrl   = if ($tgMatch) { "https://t.me/$tgChannel/$($tgMatch.id)" } else { "" }

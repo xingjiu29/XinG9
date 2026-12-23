@@ -67,12 +67,17 @@ async function fetchTelegramPosts(channel) {
       for (const rm of decodedBlock.matchAll(new RegExp(`${OWNER}/([A-Za-z0-9_.-]+)`, "gi"))) {
         repos.add(rm[1].toLowerCase());
       }
+      const isDylib = /\.dylib/i.test(decodedBlock) && !/\.plugin/i.test(decodedBlock);
+      const verMatch = cleanText.match(/(?:版本\s*)?[Vv]\s*(\d+(?:\.\d+)+)/);
+      const appVersion = verMatch ? `V${verMatch[1]}` : "";
 
       posts.push({
         id,
         datetime: dtMatch[1],
         firstLine: (cleanText.split("\n")[0] || "").trim().toLowerCase(),
         repos,
+        appVersion,
+        isDylib,
       });
     }
 
@@ -95,11 +100,14 @@ function matchTelegramPost(tgPosts, repoName, pluginName) {
   const repoLower = repoName.toLowerCase();
   const coreName = (pluginName || "").replace(/去广告$/, "").trim().toLowerCase();
   const aliases = [coreName, repoLower, ...(TG_ALIAS_MAP[repoLower] || [])].filter(Boolean);
+  const pluginPosts = tgPosts.filter((post) => !post.isDylib);
 
-  const byRepo = tgPosts.find((post) => post.repos.has(repoLower));
-  if (byRepo) return byRepo;
+  const byRepo = pluginPosts.filter((post) => post.repos.has(repoLower));
+  const bestRepo = byRepo.find((post) => post.appVersion) || byRepo[0];
+  if (bestRepo && bestRepo.appVersion) return bestRepo;
 
-  return tgPosts.find((post) => aliases.some((alias) => post.firstLine.includes(alias))) || null;
+  const byTitle = pluginPosts.filter((post) => aliases.some((alias) => post.firstLine.includes(alias)));
+  return byTitle.find((post) => post.appVersion) || bestRepo || byTitle[0] || null;
 }
 const IGNORE_REPOS = new Set(
   (process.env.IGNORE_REPOS || "")
@@ -309,6 +317,7 @@ async function main() {
       tag: meta.tag || "去广告",
       homepage: meta.homepage || TELEGRAM,
       loonVersion: meta.loon_version || "",
+      appVersion: tgMatch ? tgMatch.appVersion : "",
       original: meta.original || "",
       updatedAt: tgMatch ? tgMatch.datetime : repo.pushed_at,
       tgPostUrl: tgMatch ? `https://t.me/${TG_CHANNEL}/${tgMatch.id}` : "",

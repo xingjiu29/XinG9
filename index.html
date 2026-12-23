@@ -9,7 +9,7 @@
   <title>杏九 · XinG9の仓库</title>
   <meta name="description" content="XinG9の仓库 — Loon / Surge / Quantumult X 去广告与界面精简插件索引，支持一键导入。" />
   <link rel="icon" type="image/png" href="https://avatars.githubusercontent.com/u/135184236?v=4" />
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261223e" />
 </head>
 <body>
   <!-- Hidden SVG optical refraction filters dynamically populated by liquid-glass.js -->
@@ -260,17 +260,22 @@
   <!-- Minimal Toast Notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
+  <!-- Visually hidden iOS Safari Taptic Engine haptic switch proxy -->
+  <label id="haptic-proxy" class="sr-haptic" aria-hidden="true">
+    <input type="checkbox" switch tabindex="-1" />
+  </label>
+
   <footer class="site-footer">
     <div class="container footer-inner">
-      <span id="footer-sync-info">数据同步自 GitHub · xingjiu29</span>
       <div class="footer-links">
         <a href="https://github.com/xingjiu29" target="_blank" rel="noopener noreferrer">github.com/xingjiu29</a>
         <span aria-hidden="true">·</span>
         <a href="https://t.me/XinG9102" target="_blank" rel="noopener noreferrer">t.me/XinG9102</a>
       </div>
+      <p class="footer-notice">请勿在中国大陆境内传播</p>
     </div>
   </footer>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261223e"></script>
 </body>
 </html>

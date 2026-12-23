@@ -156,17 +156,42 @@ const els = {
   azRail: document.getElementById("az-rail"),
   azIndicator: document.getElementById("az-indicator"),
   azIndicatorChar: document.getElementById("az-indicator-char"),
+  hapticProxy: document.getElementById("haptic-proxy"),
   popover: document.getElementById("import-popover"),
   popoverContent: document.getElementById("import-popover-content"),
   toast: document.getElementById("toast"),
   themeToggle: document.getElementById("theme-toggle"),
-  footerSync: document.getElementById("footer-sync-info"),
   resetBtn: document.getElementById("reset-filters-btn"),
 };
 
 let toastTimer = null;
 let indicatorTimer = null;
 let glideTimer = null;
+let lastHapticTime = 0;
+
+function triggerHaptic() {
+  const now = performance.now();
+  if (now - lastHapticTime < 35) return;
+  lastHapticTime = now;
+
+  // Android / browsers supporting Vibration API
+  if (typeof navigator !== "undefined" && typeof navigator.vibrate === "function") {
+    try {
+      navigator.vibrate(8);
+    } catch {
+      // Ignore if blocked
+    }
+  }
+
+  // iOS Safari 17.4+ / 18 / 26 native Taptic Engine switch tick
+  if (els.hapticProxy) {
+    try {
+      els.hapticProxy.click();
+    } catch {
+      // Ignore if unsupported
+    }
+  }
+}
 
 function positionClientThumb(activeBtn, animate = true) {
   const thumb = els.clientThumb;
@@ -296,7 +321,7 @@ function renderPluginCard(p) {
   const author = resolveAuthor(p.author);
   const loonHref = buildLoonUrl(p.urls.loon);
   const hasMoreClients = Boolean(p.urls.surge || p.urls.qx || p.urls.list);
-  const platformsText = formatPlatformLabel(p.clients);
+  const versionText = p.appVersion || "";
   const initialChar = (p.name || p.repo || "?").slice(0, 1);
 
   const authorHtml = author.url
@@ -346,7 +371,7 @@ function renderPluginCard(p) {
         }
         <div class="card-heading">
           <h2 class="card-title" title="${escapeHtml(p.name)}">${escapeHtml(p.name)}</h2>
-          <div class="card-platforms">${escapeHtml(platformsText)}</div>
+          ${versionText ? `<div class="card-version">${escapeHtml(versionText)}</div>` : ""}
         </div>
         <div class="import-control ${hasMoreClients ? "has-more" : ""}" data-stop-card>
           <a
@@ -399,7 +424,7 @@ function renderAzRail(availableSet) {
   const lettersHtml = ALPHABET.map((letter) => {
     const hasItems = availableSet.has(letter);
     const active = hasItems && state.activeLetter === letter;
-    return `<button class="az-item ${hasItems ? "" : "is-empty"} ${active ? "is-active" : ""}" type="button" data-az-letter="${letter}" ${hasItems ? "" : 'tabindex="-1" aria-disabled="true"'}>${letter}</button>`;
+    return `<button class="az-item ${hasItems ? "" : "is-empty"} ${active ? "is-active" : ""}" type="button" data-az-letter="${letter}" ${hasItems ? "" : 'tabindex="-1" aria-disabled="true"'}><span>${letter}</span></button>`;
   }).join("");
 
   els.azRail.innerHTML = searchTopBtn + lettersHtml;
@@ -415,6 +440,12 @@ function highlightRailLetter(letter) {
 
 function showAzBubble(letter) {
   els.azIndicatorChar.textContent = letter;
+  const targetBtn = els.azRail.querySelector(`[data-az-letter="${letter}"]`);
+  if (targetBtn) {
+    const rect = targetBtn.getBoundingClientRect();
+    const centerY = rect.top + rect.height / 2;
+    els.azIndicator.style.top = `${centerY.toFixed(1)}px`;
+  }
   els.azIndicator.hidden = false;
   refreshSurfaceOptics(els.azIndicator);
   clearTimeout(indicatorTimer);
@@ -423,9 +454,13 @@ function showAzBubble(letter) {
   }, 650);
 }
 
-function scrollToLetter(letter, smooth = true) {
+function scrollToLetter(letter, smooth = true, withHaptic = false) {
   const groupEl = document.getElementById(`group-${letter === "#" ? "hash" : letter}`);
   if (!groupEl) return;
+  const changed = state.activeLetter !== letter;
+  if (withHaptic && changed) {
+    triggerHaptic();
+  }
   highlightRailLetter(letter);
   showAzBubble(letter);
   groupEl.scrollIntoView({ behavior: smooth ? "smooth" : "instant", block: "start" });
@@ -720,7 +755,7 @@ function renderDetailView(pluginId) {
           <h1 class="detail-title">${escapeHtml(p.name)}</h1>
           <div class="detail-meta-row">
             <span class="meta-pill">${escapeHtml(p.tag || "去广告")}</span>
-            <span>${escapeHtml(formatPlatformLabel(p.clients))}</span>
+            ${p.appVersion ? `<span class="meta-mono">${escapeHtml(p.appVersion)}</span>` : ""}
             ${p.loonVersion ? `<span class="meta-mono">Loon ≥ ${escapeHtml(p.loonVersion)}</span>` : ""}
             <span class="meta-mono">发布于 ${escapeHtml(formatDate(p.updatedAt))}</span>
           </div>
@@ -954,7 +989,7 @@ function bindEvents() {
       return;
     }
     if (btn.dataset.azLetter) {
-      scrollToLetter(btn.dataset.azLetter, smooth);
+      scrollToLetter(btn.dataset.azLetter, smooth, true);
     }
   };
 
@@ -1093,8 +1128,8 @@ async function bootstrap() {
 
   try {
     const [pluginsRes, authorsRes] = await Promise.all([
-      fetch("./data/plugins.json", { cache: "no-cache" }),
-      fetch("./data/authors.json", { cache: "no-cache" }).catch(() => null),
+      fetch("./data/plugins.json", { cache: "no-store" }),
+      fetch("./data/authors.json", { cache: "no-store" }).catch(() => null),
     ]);
 
     const payload = await pluginsRes.json();
@@ -1111,10 +1146,6 @@ async function bootstrap() {
       .sort(comparePlugins);
 
     renderCatalog();
-
-    if (state.generatedAt) {
-      els.footerSync.textContent = `共收录 ${state.plugins.length} 个插件 · 同步于 ${formatDateTime(state.generatedAt)}`;
-    }
 
     handleRoute();
     requestAnimationFrame(() => {
