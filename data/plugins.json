@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T18:53:38Z",
+  "generatedAt": "2026-12-24T05:40:58Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 27,
@@ -861,6 +861,7 @@
         "list": "https://raw.githubusercontent.com/xingjiu29/Maoyan/main/Maoyan.list"
       },
       "files": [
+        "IMG_2680.png",
         "Maoyan.js",
         "Maoyan.list",
         "Maoyan.plugin",
@@ -1704,6 +1705,7 @@
         "list": null
       },
       "files": [
+        "535770B0-A6FA-4D55-B749-D18EADEECB8A.png",
         "README.md",
         "Starbucks.js",
         "Starbucks.plugin"
