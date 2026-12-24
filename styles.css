@@ -827,8 +827,12 @@ input {
   border-radius: 12.5px;
   object-fit: cover;
   flex-shrink: 0;
-  background: var(--surface-subtle);
+  background: #ffffff;
   border: 0.5px solid var(--border);
+}
+
+[data-theme="dark"] .plugin-icon {
+  background: var(--surface-subtle);
 }
 
 .plugin-icon-fallback {
@@ -1160,6 +1164,10 @@ a.card-author:hover {
   object-fit: cover;
   border: 0.5px solid var(--border);
   flex-shrink: 0;
+  background: #ffffff;
+}
+
+[data-theme="dark"] .detail-icon {
   background: var(--surface-subtle);
 }
 
