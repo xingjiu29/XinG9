@@ -1,95 +1,236 @@
 {
-  "generatedAt": "2026-12-24T13:51:41Z",
+  "generatedAt": "2026-12-24T15:43:32Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 27,
   "plugins": [
     {
-      "id": "PizzaHut",
-      "repo": "PizzaHut",
-      "repoUrl": "https://github.com/xingjiu29/PizzaHut",
+      "id": "1688",
+      "repo": "1688",
+      "repoUrl": "https://github.com/xingjiu29/1688",
       "branch": "main",
-      "name": "必胜客去广告",
-      "desc": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+      "name": "阿里巴巴去广告",
+      "desc": "移除开屏广告、弹窗广告、首页与搜索P4P推广广告、大促横幅广告、埋点上报以及消息/采购车/商详看了又看/订单/我的页全部底部推荐瀑布流 支持自定义首页顶栏与分类频道、新人专享卡片、信息流你可能喜欢的、搜索框热词/发现/热搜榜、我的页限时福利及找工厂/工业品顶部卡片",
       "author": "杏九",
-      "icon": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/19/68/a0/1968a03a-9968-6dc9-28e0-b647a836e81b/AppIcon-0-0-1x_U007emarketing-0-6-0-sRGB-85-220.png/512x512bb.jpg",
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
-      "loonVersion": "3.5.3(1014)",
-      "appVersion": "V6.63.0",
+      "loonVersion": "3.5.4(1028)",
+      "appVersion": "",
       "original": "",
-      "updatedAt": "2026-12-23T14:53:55+00:00",
-      "tgPostUrl": "https://t.me/XinG9102/72",
+      "updatedAt": "2026-12-24T15:36:34Z",
+      "tgPostUrl": "",
       "clients": [
         "loon",
-        "surge",
-        "qx"
+        "surge"
       ],
       "urls": {
-        "loon": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.plugin",
-        "surge": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule",
-        "qx": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.snippet",
+        "loon": "https://raw.githubusercontent.com/xingjiu29/1688/main/1688.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/1688/main/1688.sgmodule",
+        "qx": null,
         "list": null
       },
       "files": [
-        "PizzaHut.js",
-        "PizzaHut.plugin",
-        "PizzaHut.png",
-        "PizzaHut.sgmodule",
-        "PizzaHut.snippet",
+        "1688.js",
+        "1688.plugin",
+        "1688.sgmodule",
         "README.md"
       ],
       "arguments": [
         {
-          "key": "homeAssetsGuide",
+          "key": "home_hide_zgc",
           "type": "switch",
           "default": "true",
-          "tag": "首页-资产卡优惠条",
-          "desc": "隐藏首页会员资产卡下方的优惠滚动条"
+          "tag": "首页-隐藏顶栏「找工厂」",
+          "desc": "开启后移除首页顶栏「找工厂」标签"
         },
         {
-          "key": "homeMarketingBanner",
+          "key": "home_hide_gyp",
           "type": "switch",
           "default": "true",
-          "tag": "首页-活动横幅",
-          "desc": "隐藏首页金刚位下方的促销横幅"
+          "tag": "首页-隐藏顶栏「工业品」",
+          "desc": "开启后移除首页顶栏「工业品」标签"
         },
         {
-          "key": "homePromoZone",
+          "key": "tab_hide_maozi",
           "type": "switch",
           "default": "true",
-          "tag": "首页-今日热卖与领券区",
-          "desc": "隐藏首页「今日热卖 / 尊享卡专享 / 免费领券」三栏推荐卡片"
+          "tag": "首页-隐藏频道「帽子/头巾」",
+          "desc": "开启后移除首页频道栏「帽子/头巾」"
         },
         {
-          "key": "homeFeeds",
+          "key": "tab_hide_shoushi",
           "type": "switch",
           "default": "true",
-          "tag": "首页-底部活动与商品瀑布流",
-          "desc": "隐藏首页下方全部双列活动海报与商品瀑布流"
+          "tag": "首页-隐藏频道「手饰」",
+          "desc": "开启后移除首页频道栏「手饰」"
         },
         {
-          "key": "mineBenefits",
+          "key": "tab_hide_gongzai",
           "type": "switch",
           "default": "true",
-          "tag": "我的-套餐立即领取与权益卡",
-          "desc": "隐藏「我的」页下方的各种套餐立即领取与会员权益横滑卡片"
+          "tag": "首页-隐藏频道「公仔玩偶」",
+          "desc": "开启后移除首页频道栏「公仔玩偶」"
         },
         {
-          "key": "mineFeeds",
+          "key": "tab_hide_chufang",
           "type": "switch",
           "default": "true",
-          "tag": "我的-底部推荐活动",
-          "desc": "隐藏「我的」页底部的活动推荐卡片"
+          "tag": "首页-隐藏频道「厨房工具」",
+          "desc": "开启后移除首页频道栏「厨房工具」"
+        },
+        {
+          "key": "tab_hide_jujia",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「居家日用」",
+          "desc": "开启后移除首页频道栏「居家日用」"
+        },
+        {
+          "key": "tab_hide_jiajufu",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「家居服」",
+          "desc": "开启后移除首页频道栏「家居服」"
+        },
+        {
+          "key": "tab_hide_gaodian",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「糕点点心」",
+          "desc": "开启后移除首页频道栏「糕点点心」"
+        },
+        {
+          "key": "tab_hide_shipin",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「饰品配件」",
+          "desc": "开启后移除首页频道栏「饰品配件」"
+        },
+        {
+          "key": "tab_hide_zhuomian",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「桌面用品」",
+          "desc": "开启后移除首页频道栏「桌面用品」"
+        },
+        {
+          "key": "tab_hide_qingjie",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「身体清洁」",
+          "desc": "开启后移除首页频道栏「身体清洁」"
+        },
+        {
+          "key": "tab_hide_zhipin",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「纸品湿巾」",
+          "desc": "开启后移除首页频道栏「纸品湿巾」"
+        },
+        {
+          "key": "tab_hide_nvxie",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「女鞋」",
+          "desc": "开启后移除首页频道栏「女鞋」"
+        },
+        {
+          "key": "tab_hide_fashi",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「发饰/头饰」",
+          "desc": "开启后移除首页频道栏「发饰/头饰」"
+        },
+        {
+          "key": "tab_hide_shouna",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「收纳防尘」",
+          "desc": "开启后移除首页频道栏「收纳防尘」"
+        },
+        {
+          "key": "tab_hide_baodai",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏频道「女士包袋」",
+          "desc": "开启后移除首页频道栏「女士包袋」"
+        },
+        {
+          "key": "tab_hide_other",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏其余动态频道",
+          "desc": "开启后移除上述未列出的其他个性化推荐分类频道，保留「推荐」"
+        },
+        {
+          "key": "home_hide_newuser_card",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏新人专享与0元拿样",
+          "desc": "开启后移除首页「新人专享 / 0元拿样」卡片"
+        },
+        {
+          "key": "home_hide_doorway",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏常逛频道",
+          "desc": "开启后移除首页「常逛频道」（珠峰榜 / 哇噢定制 / 会员店）卡片"
+        },
+        {
+          "key": "home_hide_maybe_like",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏信息流「你可能喜欢的」",
+          "desc": "开启后移除首页商品流中穿插的「你可能喜欢的」四宫格卡片"
+        },
+        {
+          "key": "search_hide_hotword",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏搜索框滚动热词",
+          "desc": "开启后移除首页、搜索页、找工厂与工业品搜索框内的默认滚动热词"
+        },
+        {
+          "key": "search_hide_discovery",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏搜索发现",
+          "desc": "开启后移除搜索页「搜索发现」词条，保留历史搜索"
+        },
+        {
+          "key": "search_hide_hotrank",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏热搜榜单",
+          "desc": "开启后移除搜索页底部「热搜榜单」及商机榜单卡片"
+        },
+        {
+          "key": "mine_hide_newuser_card",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-隐藏新人专享限时福利",
+          "desc": "开启后移除「我的」页中间的「新人专享 限时福利」横条"
+        },
+        {
+          "key": "zgc_hide_modules",
+          "type": "switch",
+          "default": "true",
+          "tag": "找工厂-隐藏顶部金刚位与榜单",
+          "desc": "开启后移除「找工厂」页顶部金刚位、哇噢定制/闪电拿样及金牌制造榜等卡片"
+        },
+        {
+          "key": "gyp_hide_modules",
+          "type": "switch",
+          "default": "true",
+          "tag": "工业品-隐藏顶部商家与采购卡片",
+          "desc": "开启后移除「工业品」页珠峰头部商家、行家AI采/超工制造/企业采购卡片"
         }
       ],
       "mitm": [
-        "dynamicad.pizzahut.com.cn",
-        "res.pizzahut.com.cn",
-        "appcommon.phdapp.cn",
-        "appcommon.pizzahut.com.cn",
-        "mkt.pizzahut.com.cn",
-        "appcoupon.pizzahut.com.cn"
+        "*.gds.alibabadns.com",
+        "acs.m.taobao.com",
+        "amdc.m.taobao.com"
       ]
     },
     {
