@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-24T13:04:49Z",
+  "generatedAt": "2026-12-24T13:37:04Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 27,
+  "count": 24,
   "plugins": [
     {
       "id": "PizzaHut",
@@ -150,88 +150,6 @@
         "acs.m.taobao.com",
         "guide-acs.m.taobao.com",
         "*.gds.alibabadns.com"
-      ]
-    },
-    {
-      "id": "Dianping",
-      "repo": "Dianping",
-      "repoUrl": "https://github.com/xingjiu29/Dianping",
-      "branch": "main",
-      "name": "大众点评去广告",
-      "desc": "此插件需搭配 @Zenmofishi 的美团去广告才可使用；移除开屏广告、精简首页、支持自定义首页、精简我的页、支持自定义我的页、精简搜索页、移除搜索框填充词",
-      "author": "SummerSun",
-      "icon": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.png",
-      "tag": "去广告",
-      "homepage": "https://t.me/XinG9102",
-      "loonVersion": "3.5.3(1014)",
-      "appVersion": "V11.77.3",
-      "original": "",
-      "updatedAt": "2026-12-13T14:21:14+00:00",
-      "tgPostUrl": "https://t.me/XinG9102/53",
-      "clients": [
-        "loon"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/xingjiu29/Dianping/main/Dianping.plugin",
-        "surge": null,
-        "qx": null,
-        "list": null
-      },
-      "files": [
-        "Dianping-Feed.js",
-        "Dianping-Halo.js",
-        "Dianping-Home.js",
-        "Dianping-Search.js",
-        "Dianping.plugin",
-        "Dianping.png",
-        "README.md"
-      ],
-      "arguments": [
-        {
-          "key": "home_hide_feed",
-          "type": "switch",
-          "default": "true",
-          "tag": "隐藏首页信息流",
-          "desc": "开启后隐藏首页信息流瀑布；关闭则恢复原信息流"
-        },
-        {
-          "key": "hide_tab_city",
-          "type": "switch",
-          "default": "false",
-          "tag": "隐藏城市频道",
-          "desc": "默认保留城市频道；四个频道全开时会自动保留"
-        },
-        {
-          "key": "hide_tab_hottopic",
-          "type": "switch",
-          "default": "true",
-          "tag": "隐藏热点频道",
-          "desc": "默认隐藏首页顶部「热点」频道"
-        },
-        {
-          "key": "hide_tab_nearby",
-          "type": "switch",
-          "default": "true",
-          "tag": "隐藏附近频道",
-          "desc": "默认隐藏首页顶部「附近」频道"
-        },
-        {
-          "key": "hide_tab_follow",
-          "type": "switch",
-          "default": "true",
-          "tag": "隐藏关注频道",
-          "desc": "默认隐藏首页顶部「关注」频道"
-        },
-        {
-          "key": "my_hide_wallet_row",
-          "type": "switch",
-          "default": "true",
-          "tag": "我的页隐藏「卡券/钱包」行",
-          "desc": "隐藏卡券、钱包、免费试、大众评审等"
-        }
-      ],
-      "mitm": [
-        "mapi.dianping.com"
       ]
     },
     {
@@ -707,94 +625,6 @@
         "booking.bestwehotel.com",
         "sensors-ma.bestwehotel.com",
         "agents.bestwehotel.com"
-      ]
-    },
-    {
-      "id": "KFC",
-      "repo": "KFC",
-      "repoUrl": "https://github.com/xingjiu29/KFC",
-      "branch": "main",
-      "name": "肯德基去广告",
-      "desc": "移除启动广告 移除弹窗广告 精简首页 精简会员中心页 精简外送到家/到店自取页 支持自定义首页/会员中心页/外送到家/到店自取页",
-      "author": "杏九",
-      "icon": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.png",
-      "tag": "去广告",
-      "homepage": "https://t.me/XinG9102",
-      "loonVersion": "3.5.3(1014)",
-      "appVersion": "V6.41.0",
-      "original": "",
-      "updatedAt": "2026-12-22T16:20:56+00:00",
-      "tgPostUrl": "https://t.me/XinG9102/69",
-      "clients": [
-        "loon",
-        "surge",
-        "qx"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.plugin",
-        "surge": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.sgmodule",
-        "qx": "https://raw.githubusercontent.com/xingjiu29/KFC/main/KFC.snippet",
-        "list": null
-      },
-      "files": [
-        "KFC.js",
-        "KFC.plugin",
-        "KFC.png",
-        "KFC.sgmodule",
-        "KFC.snippet",
-        "README.md"
-      ],
-      "arguments": [
-        {
-          "key": "homePromoZone",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-热卖与推荐优惠",
-          "desc": "隐藏首页「工作日晚餐热卖 / 随心拼 / 超值OK / 优惠券红包」推荐区"
-        },
-        {
-          "key": "homeRetailFeeds",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-百胜出品与零售好物",
-          "desc": "隐藏首页下方「百胜出品 D197猫山王 / 咖啡精品 / 零售好物」推广卡片"
-        },
-        {
-          "key": "orderRecommend",
-          "type": "switch",
-          "default": "true",
-          "tag": "点餐-为你推荐",
-          "desc": "隐藏「到店自取」和「外送到家」点餐页顶部的「为你推荐」横幅卡片"
-        },
-        {
-          "key": "aiOrderBubble",
-          "type": "switch",
-          "default": "true",
-          "tag": "底栏-AI点餐引导气泡",
-          "desc": "隐藏底栏「AI点餐」上方悬浮的「有什么新品」黑色引导气泡"
-        },
-        {
-          "key": "memberCampus",
-          "type": "switch",
-          "default": "true",
-          "tag": "会员-校园专区",
-          "desc": "隐藏会员中心「校园专区（连续打卡赢充能好礼）」模块"
-        },
-        {
-          "key": "memberCalendar",
-          "type": "switch",
-          "default": "true",
-          "tag": "会员-陪伴日历",
-          "desc": "隐藏会员中心底部「陪伴日历 / 明星海报」卡片"
-        }
-      ],
-      "mitm": [
-        "dynamicad.kfc.com.cn",
-        "res.kfc.com.cn",
-        "delivery.4008823823.com.cn",
-        "rnorder.kfc.com.cn",
-        "map.kfc.com.cn",
-        "aiagent.kfc.com.cn"
       ]
     },
     {
@@ -1587,96 +1417,6 @@
       ],
       "mitm": [
         "api-hyper.walmartmobile.cn"
-      ]
-    },
-    {
-      "id": "Hilton",
-      "repo": "Hilton",
-      "repoUrl": "https://github.com/xingjiu29/Hilton",
-      "branch": "main",
-      "name": "希尔顿荣誉客会去广告",
-      "desc": "移除开屏广告、弹窗广告、悬浮广告 精简首页/我的页/搜索页 支持自定义首页/我的页/搜索页",
-      "author": "杏九",
-      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/7c/73/cb/7c73cb68-9028-2963-5f06-25ac115dce24/AppIcon-0-0-1x_U007emarketing-0-8-0-85-220.png/512x512bb.jpg",
-      "tag": "去广告",
-      "homepage": "https://t.me/XinG9102",
-      "loonVersion": "3.5.3(1014)",
-      "appVersion": "V2.22.2",
-      "original": "",
-      "updatedAt": "2026-12-18T16:01:35+00:00",
-      "tgPostUrl": "https://t.me/XinG9102/61",
-      "clients": [
-        "loon",
-        "surge",
-        "qx"
-      ],
-      "urls": {
-        "loon": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.plugin",
-        "surge": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.sgmodule",
-        "qx": "https://raw.githubusercontent.com/xingjiu29/Hilton/main/Hilton.snippet",
-        "list": null
-      },
-      "files": [
-        "Hilton.js",
-        "Hilton.plugin",
-        "Hilton.sgmodule",
-        "Hilton.snippet",
-        "README.md"
-      ],
-      "arguments": [
-        {
-          "key": "homeTopBanner",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-顶部轮播图",
-          "desc": "隐藏首页顶部大轮播焦点图"
-        },
-        {
-          "key": "homeSelected",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-为您甄选",
-          "desc": "隐藏首页「为您甄选」模块"
-        },
-        {
-          "key": "homePopularDest",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-热门目的地",
-          "desc": "隐藏首页「热门目的地」模块"
-        },
-        {
-          "key": "homeNewHotels",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-新店开幕",
-          "desc": "隐藏首页「新店开幕」模块"
-        },
-        {
-          "key": "searchHotCities",
-          "type": "switch",
-          "default": "true",
-          "tag": "搜索页-热门城市",
-          "desc": "隐藏搜索页「热门城市」模块"
-        },
-        {
-          "key": "accountBenefits",
-          "type": "switch",
-          "default": "true",
-          "tag": "账户页-会员专属入口",
-          "desc": "隐藏账户页「联名卡/当季活动/滴滴/积分竞拍」快捷入口"
-        },
-        {
-          "key": "accountPoints",
-          "type": "switch",
-          "default": "true",
-          "tag": "账户页-赚取与使用积分",
-          "desc": "隐藏账户页「赚取积分 / 使用积分」活动卡片"
-        }
-      ],
-      "mitm": [
-        "digital.hilton.com.cn",
-        "sdk.iad-05.braze.com"
       ]
     },
     {
