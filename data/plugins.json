@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-24T15:43:32Z",
+  "generatedAt": "2026-12-24T15:49:15Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 27,
+  "count": 28,
   "plugins": [
     {
       "id": "1688",
@@ -231,6 +231,94 @@
         "*.gds.alibabadns.com",
         "acs.m.taobao.com",
         "amdc.m.taobao.com"
+      ]
+    },
+    {
+      "id": "PizzaHut",
+      "repo": "PizzaHut",
+      "repoUrl": "https://github.com/xingjiu29/PizzaHut",
+      "branch": "main",
+      "name": "必胜客去广告",
+      "desc": "移除必胜客开屏广告、弹窗广告（含福利群/券提醒/互联互通/集团卡升级/点餐领券弹窗）、底部福利群推广横条、右下角悬浮广告球 精简首页 精简我的页 精简搜索页 支持自定义首页/我的页",
+      "author": "杏九",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.png",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "V6.63.0",
+      "original": "",
+      "updatedAt": "2026-12-23T14:53:55+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/72",
+      "clients": [
+        "loon",
+        "surge",
+        "qx"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/PizzaHut/main/PizzaHut.snippet",
+        "list": null
+      },
+      "files": [
+        "PizzaHut.js",
+        "PizzaHut.plugin",
+        "PizzaHut.png",
+        "PizzaHut.sgmodule",
+        "PizzaHut.snippet",
+        "README.md"
+      ],
+      "arguments": [
+        {
+          "key": "homeAssetsGuide",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-资产卡优惠条",
+          "desc": "隐藏首页会员资产卡下方的优惠滚动条"
+        },
+        {
+          "key": "homeMarketingBanner",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-活动横幅",
+          "desc": "隐藏首页金刚位下方的促销横幅"
+        },
+        {
+          "key": "homePromoZone",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-今日热卖与领券区",
+          "desc": "隐藏首页「今日热卖 / 尊享卡专享 / 免费领券」三栏推荐卡片"
+        },
+        {
+          "key": "homeFeeds",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-底部活动与商品瀑布流",
+          "desc": "隐藏首页下方全部双列活动海报与商品瀑布流"
+        },
+        {
+          "key": "mineBenefits",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-套餐立即领取与权益卡",
+          "desc": "隐藏「我的」页下方的各种套餐立即领取与会员权益横滑卡片"
+        },
+        {
+          "key": "mineFeeds",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-底部推荐活动",
+          "desc": "隐藏「我的」页底部的活动推荐卡片"
+        }
+      ],
+      "mitm": [
+        "dynamicad.pizzahut.com.cn",
+        "res.pizzahut.com.cn",
+        "appcommon.phdapp.cn",
+        "appcommon.pizzahut.com.cn",
+        "mkt.pizzahut.com.cn",
+        "appcoupon.pizzahut.com.cn"
       ]
     },
     {
