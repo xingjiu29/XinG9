@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-25T05:29:59Z",
+  "generatedAt": "2026-12-25T08:02:06Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 28,
+  "count": 29,
   "plugins": [
     {
       "id": "1688",
@@ -319,6 +319,51 @@
         "appcommon.pizzahut.com.cn",
         "mkt.pizzahut.com.cn",
         "appcoupon.pizzahut.com.cn"
+      ]
+    },
+    {
+      "id": "Cainiao",
+      "repo": "Cainiao",
+      "repoUrl": "https://github.com/xingjiu29/Cainiao",
+      "branch": "main",
+      "name": "菜鸟去广告",
+      "desc": "移除开屏广告、穿山甲/优量汇广告、首页信息流广告瀑布流、首页/寄件/同城闪送/裹酱全屏弹窗、首页营销图标与活动卡片、我的页推广模块、搜索页推荐卡片、寄件页横幅/悬浮挂件/AI入口/营销角标与订单列表推广",
+      "author": "杏九",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/e7/54/bb/e754bbfe-71e5-6134-4019-3e4673ddd2fd/AppIcon-0-0-1x_U007ephone-0-1-0-sRGB-85-220-0.png/512x512bb.jpg",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "",
+      "appVersion": "V10.70.0",
+      "original": "",
+      "updatedAt": "2026-12-10T08:23:49+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/41",
+      "clients": [
+        "loon",
+        "surge"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/Cainiao/main/Cainiao.sgmodule",
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "Cainiao.js",
+        "Cainiao.plugin",
+        "Cainiao.sgmodule",
+        "README.md"
+      ],
+      "arguments": [],
+      "mitm": [
+        "cn-acs.m.cainiao.com",
+        "e2e-mtop.cainiao.com",
+        "netflow-mtop.cainiao.com",
+        "netflow-reply-mtop.cainiao.com",
+        "home-bff-mtop.cainiao.com",
+        "nbpushcenter-mtop.cainiao.com",
+        "cnactivitycenter-mtop.cainiao.com",
+        "page.cainiao.com",
+        "dorangesource.alicdn.com"
       ]
     },
     {
@@ -2061,7 +2106,7 @@
       "repoUrl": "https://github.com/xingjiu29/Youku",
       "branch": "main",
       "name": "优酷去广告",
-      "desc": "移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 48 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效",
+      "desc": "移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 67 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效",
       "author": "杏九",
       "icon": "https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.png",
       "tag": "去广告",
@@ -2069,8 +2114,8 @@
       "loonVersion": "3.5.3(1014)",
       "appVersion": "V11.2.31",
       "original": "",
-      "updatedAt": "2026-12-20T11:48:52+00:00",
-      "tgPostUrl": "https://t.me/XinG9102/64",
+      "updatedAt": "2026-12-25T05:44:23+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/74",
       "clients": [
         "loon",
         "surge"
@@ -2111,18 +2156,11 @@
           "desc": "隐藏底部导航栏中的淘好片标签"
         },
         {
-          "key": "homeTopChannelWhitelist",
-          "type": "switch",
-          "default": "true",
-          "tag": "首页-顶栏频道白名单（仅留首页）",
-          "desc": "默认仅保留首页，其余正规频道移至「⋮」全部频道随时可加回"
-        },
-        {
           "key": "homeDramaPromo",
           "type": "switch",
           "default": "true",
           "tag": "首页-新剧开播推荐卡",
-          "desc": "隐藏轮播下方新剧开播双列推广模块"
+          "desc": "隐藏轮播下方新剧开播推广模块"
         },
         {
           "key": "homeStudyIcon",
@@ -2144,6 +2182,146 @@
           "default": "true",
           "tag": "首页-老朋友限时特惠横幅",
           "desc": "隐藏首页顶部会员特惠横幅卡片"
+        },
+        {
+          "key": "chTv",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-剧集",
+          "desc": "隐藏首页顶栏剧集频道"
+        },
+        {
+          "key": "chMovie",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-电影",
+          "desc": "隐藏首页顶栏电影频道"
+        },
+        {
+          "key": "chComic",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-动漫",
+          "desc": "隐藏首页顶栏动漫频道"
+        },
+        {
+          "key": "chVariety",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-综艺",
+          "desc": "隐藏首页顶栏综艺频道"
+        },
+        {
+          "key": "chChild",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-少儿",
+          "desc": "隐藏首页顶栏少儿频道"
+        },
+        {
+          "key": "chDoc",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-纪录片",
+          "desc": "隐藏首页顶栏纪录片频道"
+        },
+        {
+          "key": "chJuhaokan",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-剧好看",
+          "desc": "隐藏首页顶栏剧好看频道"
+        },
+        {
+          "key": "chSports",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-体育",
+          "desc": "隐藏首页顶栏体育频道"
+        },
+        {
+          "key": "chCulture",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-人文",
+          "desc": "隐藏首页顶栏人文频道"
+        },
+        {
+          "key": "chAi",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-AI专区",
+          "desc": "隐藏首页顶栏AI专区频道"
+        },
+        {
+          "key": "chLive",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-直播",
+          "desc": "隐藏首页顶栏直播频道"
+        },
+        {
+          "key": "chEnt",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-娱乐",
+          "desc": "隐藏首页顶栏娱乐频道"
+        },
+        {
+          "key": "chGame",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-游戏",
+          "desc": "隐藏首页顶栏游戏频道"
+        },
+        {
+          "key": "chNews",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-资讯",
+          "desc": "隐藏首页顶栏资讯频道"
+        },
+        {
+          "key": "chZhenxiang",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-帧享",
+          "desc": "隐藏首页顶栏帧享频道"
+        },
+        {
+          "key": "chKnowledge",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-新知",
+          "desc": "隐藏首页顶栏新知频道"
+        },
+        {
+          "key": "chLexue",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-乐学",
+          "desc": "隐藏首页顶栏乐学频道"
+        },
+        {
+          "key": "chHealth",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-健康",
+          "desc": "隐藏首页顶栏健康频道"
+        },
+        {
+          "key": "chAuto",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-汽车",
+          "desc": "隐藏首页顶栏汽车频道"
+        },
+        {
+          "key": "chOther",
+          "type": "switch",
+          "default": "true",
+          "tag": "顶栏频道-其他与新增频道",
+          "desc": "拦截未来新增的未知频道"
         },
         {
           "key": "sbCoin",
