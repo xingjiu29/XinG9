@@ -25,6 +25,10 @@ const TG_ALIAS_MAP = {
   "jin-jiang-hotels": ["锦江荟"],
 };
 
+const VERSION_OVERRIDES = {
+  cainiao: "V8.11.1225",
+};
+
 async function fetchTelegramPosts(channel) {
   const posts = [];
   const seenBefore = new Set();
@@ -317,7 +321,7 @@ async function main() {
       tag: meta.tag || "去广告",
       homepage: meta.homepage || TELEGRAM,
       loonVersion: meta.loon_version || "",
-      appVersion: tgMatch ? tgMatch.appVersion : "",
+      appVersion: VERSION_OVERRIDES[repo.name.toLowerCase()] || (tgMatch ? tgMatch.appVersion : ""),
       original: meta.original || "",
       updatedAt: tgMatch ? tgMatch.datetime : repo.pushed_at,
       tgPostUrl: tgMatch ? `https://t.me/${TG_CHANNEL}/${tgMatch.id}` : "",
