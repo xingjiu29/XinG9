@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T16:09:38Z",
+  "generatedAt": "2026-12-25T05:29:59Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 28,
@@ -161,7 +161,7 @@
           "type": "switch",
           "default": "true",
           "tag": "首页-隐藏其余动态频道",
-          "desc": "开启后移除上述未列出的其他个性化推荐分类频道，保留「推荐」"
+          "desc": "开启后移除上述未列出的其他个性化推荐分类频道"
         },
         {
           "key": "home_hide_newuser_card",
@@ -196,7 +196,7 @@
           "type": "switch",
           "default": "true",
           "tag": "搜索-隐藏搜索发现",
-          "desc": "开启后移除搜索页「搜索发现」词条，保留历史搜索"
+          "desc": "开启后移除搜索页「搜索发现」词条"
         },
         {
           "key": "search_hide_hotrank",
@@ -2061,7 +2061,7 @@
       "repoUrl": "https://github.com/xingjiu29/Youku",
       "branch": "main",
       "name": "优酷去广告",
-      "desc": "移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 46 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效",
+      "desc": "移除优酷全场景广告（开屏、前贴片、暂停、悬浮弹窗、搜索、我的页、播放页与讨论区广告） 内置 48 项精细独立开关 并在 App「我的 → 资产 · 服务 → Youku」内置开关面板 卸载重装后冷启动至少2次后生效",
       "author": "杏九",
       "icon": "https://raw.githubusercontent.com/xingjiu29/Youku/main/Youku.png",
       "tag": "去广告",
@@ -2109,6 +2109,20 @@
           "default": "true",
           "tag": "底栏-淘好片Tab",
           "desc": "隐藏底部导航栏中的淘好片标签"
+        },
+        {
+          "key": "homeTopChannelWhitelist",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-顶栏频道白名单（仅留首页）",
+          "desc": "默认仅保留首页，其余正规频道移至「⋮」全部频道随时可加回"
+        },
+        {
+          "key": "homeDramaPromo",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-新剧开播推荐卡",
+          "desc": "隐藏轮播下方新剧开播双列推广模块"
         },
         {
           "key": "homeStudyIcon",
