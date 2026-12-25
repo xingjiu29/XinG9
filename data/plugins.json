@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T15:26:13Z",
+  "generatedAt": "2026-12-25T15:51:40Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 31,
@@ -1514,32 +1514,51 @@
       "repo": "BTG-Homeinns",
       "repoUrl": "https://github.com/xingjiu29/BTG-Homeinns",
       "branch": "main",
-      "name": "首旅如家去广告与净化",
+      "name": "首旅如家去广告",
       "desc": "移除弹窗广告 移除如盒商城弹窗、首页顶部营销轮播、腰部跨界推广横幅、酒店列表榜单插卡、酒店详情周边软广/房型横幅、我的页生活卡广告与下拉二楼及第三方统计埋点",
       "author": "杏九",
-      "icon": "",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG%20Homeinns.jpg",
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
-      "loonVersion": "",
+      "loonVersion": "3.5.3(1014)",
       "appVersion": "",
       "original": "",
-      "updatedAt": "2026-12-25T15:13:45Z",
+      "updatedAt": "2026-12-25T15:44:27Z",
       "tgPostUrl": "",
       "clients": [
-        "loon"
+        "loon",
+        "surge",
+        "qx"
       ],
       "urls": {
         "loon": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.plugin",
-        "surge": null,
-        "qx": null,
+        "surge": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/BTG-Homeinns/main/BTG-Homeinns.snippet",
         "list": null
       },
       "files": [
+        "BTG Homeinns.jpg",
         "BTG-Homeinns.js",
         "BTG-Homeinns.plugin",
+        "BTG-Homeinns.sgmodule",
+        "BTG-Homeinns.snippet",
         "README.md"
       ],
       "arguments": [
+        {
+          "key": "homeServices",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-金刚位",
+          "desc": "隐藏首页「任务中心 / 会员商城 / 电竞酒店 / 商旅客户 / 高星酒店 / 更多」金刚位"
+        },
+        {
+          "key": "homeMemberRights",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-如会员权益",
+          "desc": "隐藏首页「如LIFE俱乐部·如会员（会员月月领 / 商城兑好礼 / 邀请特权）」板块"
+        },
         {
           "key": "homeNewUserGift",
           "type": "switch",
