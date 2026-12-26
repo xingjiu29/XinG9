@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-25T22:40:10Z",
+  "generatedAt": "2026-12-26T05:27:04Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 31,
@@ -1649,7 +1649,7 @@
       "repoUrl": "https://github.com/xingjiu29/Taobao",
       "branch": "main",
       "name": "淘宝去广告",
-      "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流",
+      "desc": "移除开屏广告与弹窗广告 移除「首页」金刚区图标栏、信息流广告与营销卡片、支持自定义顶栏频道 移除底栏视频角标 移除「消息页」AI购物助手、移除购物车底部瀑布流 精简「我的」页面 移除「搜索页」搜索发现、热搜榜与搜索框滚动热词 移除商详页底部促销词条、SKU顶部保障等浮条、顶部搜索框滚动词及底部看了又看瀑布流 移除下单确认页顶部轮播与顺手买 精简闪购页 移除菜鸟驿站底部瀑布流、服务调研悬浮球与身份码页面横幅广告及底部引流条 移除订单列表(全部/待付款/待发货/待收货)、待付款详情页、支付成功页、收藏底部你可能还喜欢商品瀑布流；已兼容淘宝全球版",
       "author": "杏九",
       "icon": "https://raw.githubusercontent.com/xingjiu29/Taobao/main/Taobao.png",
       "tag": "去广告",
@@ -1683,148 +1683,169 @@
           "key": "hide_home_icon_bar",
           "type": "switch",
           "default": "true",
-          "tag": "首页隐藏金刚区图标栏",
-          "desc": "开启后移除首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏"
+          "tag": "首页-金刚区图标栏",
+          "desc": "隐藏首页「新人特惠 / 淘宝秒杀 / 领淘金币 / 阿里拍卖」图标栏"
         },
         {
           "key": "tab_hide_shangou",
           "type": "switch",
-          "default": "true",
-          "tag": "隐藏顶栏「闪购」",
-          "desc": "开启后移除首页顶栏「闪购」频道"
+          "default": "false",
+          "tag": "首页-顶栏-闪购",
+          "desc": "默认保留「闪购」频道 开启后隐藏"
         },
         {
           "key": "tab_hide_guobu",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「国补」",
-          "desc": "开启后移除首页顶栏「国补」频道"
+          "tag": "首页-顶栏-国补",
+          "desc": "隐藏顶栏「国补」频道"
         },
         {
           "key": "tab_hide_double12",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「双12」",
-          "desc": "开启后移除首页顶栏「双12 / 大促」频道"
+          "tag": "首页-顶栏-双12与大促",
+          "desc": "隐藏顶栏「双12 / 双11 / 大促」频道"
         },
         {
           "key": "tab_hide_fliggy",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「飞猪」",
-          "desc": "开启后移除首页顶栏「飞猪」频道"
+          "tag": "首页-顶栏-飞猪",
+          "desc": "隐藏顶栏「飞猪」频道"
         },
         {
           "key": "tab_hide_chuanda",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「穿搭」",
-          "desc": "开启后移除首页顶栏「穿搭」频道"
+          "tag": "首页-顶栏-穿搭",
+          "desc": "隐藏顶栏「穿搭」频道"
         },
         {
           "key": "tab_hide_jujia",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「居家」",
-          "desc": "开启后移除首页顶栏「居家」频道"
+          "tag": "首页-顶栏-居家",
+          "desc": "隐藏顶栏「居家」频道"
         },
         {
           "key": "tab_hide_meishi",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「美食」",
-          "desc": "开启后移除首页顶栏「美食」频道"
+          "tag": "首页-顶栏-美食",
+          "desc": "隐藏顶栏「美食」频道"
         },
         {
           "key": "tab_hide_shuma",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「数码」",
-          "desc": "开启后移除首页顶栏「数码」频道"
+          "tag": "首页-顶栏-数码",
+          "desc": "隐藏顶栏「数码」频道"
         },
         {
           "key": "tab_hide_xinpin",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「新品」",
-          "desc": "开启后移除首页顶栏「新品」频道"
+          "tag": "首页-顶栏-新品",
+          "desc": "隐藏顶栏「新品」频道"
         },
         {
           "key": "tab_hide_yundong",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「运动」",
-          "desc": "开启后移除首页顶栏「运动」频道"
+          "tag": "首页-顶栏-运动",
+          "desc": "隐藏顶栏「运动」频道"
         },
         {
           "key": "tab_hide_meizhuang",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「美妆」",
-          "desc": "开启后移除首页顶栏「美妆」频道"
+          "tag": "首页-顶栏-美妆",
+          "desc": "隐藏顶栏「美妆」频道"
         },
         {
           "key": "tab_hide_huwai",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「户外」",
-          "desc": "开启后移除首页顶栏「户外」频道"
+          "tag": "首页-顶栏-户外",
+          "desc": "隐藏顶栏「户外」频道"
         },
         {
           "key": "tab_hide_muying",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「母婴」",
-          "desc": "开启后移除首页顶栏「母婴」频道"
+          "tag": "首页-顶栏-母婴",
+          "desc": "隐藏顶栏「母婴」频道"
         },
         {
           "key": "tab_hide_qiche",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「汽车」",
-          "desc": "开启后移除首页顶栏「汽车」频道"
+          "tag": "首页-顶栏-汽车",
+          "desc": "隐藏顶栏「汽车」频道"
         },
         {
           "key": "tab_hide_yuanchandi",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「原产地」",
-          "desc": "开启后移除首页顶栏「原产地」频道"
+          "tag": "首页-顶栏-原产地",
+          "desc": "隐藏顶栏「原产地」频道"
         },
         {
           "key": "tab_hide_shepin",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「奢品」",
-          "desc": "开启后移除首页顶栏「奢品」频道"
+          "tag": "首页-顶栏-奢品",
+          "desc": "隐藏顶栏「奢品」频道"
         },
         {
           "key": "tab_hide_chaowan",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「潮玩」",
-          "desc": "开启后移除首页顶栏「潮玩」频道"
+          "tag": "首页-顶栏-潮玩",
+          "desc": "隐藏顶栏「潮玩」频道"
         },
         {
           "key": "tab_hide_shuangdan",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「双旦礼遇」",
-          "desc": "开启后移除首页顶栏「双旦礼遇」频道"
+          "tag": "首页-顶栏-双旦礼遇",
+          "desc": "隐藏顶栏「双旦礼遇」频道"
         },
         {
           "key": "tab_hide_chongwu",
           "type": "switch",
           "default": "true",
-          "tag": "隐藏顶栏「宠物」",
-          "desc": "开启后移除首页顶栏「宠物」频道"
+          "tag": "首页-顶栏-宠物",
+          "desc": "隐藏顶栏「宠物」频道"
+        },
+        {
+          "key": "tab_hide_chaojilijian",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-顶栏-超级立减",
+          "desc": "隐藏顶栏「超级立减」频道"
+        },
+        {
+          "key": "tab_hide_shengqianzhou",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-顶栏-省钱周",
+          "desc": "隐藏顶栏「省钱周」频道"
+        },
+        {
+          "key": "tab_hide_unknown",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-顶栏-未知新频道",
+          "desc": "白名单兜底：永久自动屏蔽未来新增的任意未知/大促频道"
         },
         {
           "key": "mine_hide_coupon_card",
           "type": "switch",
           "default": "true",
-          "tag": "我的淘宝隐藏「领券中心」",
-          "desc": "开启后移除我的淘宝「领券中心」卡片 关闭即可恢复显示"
+          "tag": "我的-领券中心",
+          "desc": "隐藏我的淘宝「领券中心」卡片"
         }
       ],
       "mitm": [
