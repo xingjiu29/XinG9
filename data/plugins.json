@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T15:57:22Z",
+  "generatedAt": "2026-12-26T16:18:01Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 32,
@@ -251,12 +251,13 @@
       "tgPostUrl": "https://t.me/XinG9102/83",
       "clients": [
         "loon",
-        "surge"
+        "surge",
+        "qx"
       ],
       "urls": {
         "loon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin",
         "surge": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule",
-        "qx": null,
+        "qx": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.snippet",
         "list": null
       },
       "files": [
@@ -264,6 +265,7 @@
         "BaiduMap.plugin",
         "BaiduMap.png",
         "BaiduMap.sgmodule",
+        "BaiduMap.snippet",
         "README.md"
       ],
       "arguments": [
