@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-26T12:39:20Z",
+  "generatedAt": "2026-12-26T15:57:22Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 32,
@@ -239,16 +239,16 @@
       "repoUrl": "https://github.com/xingjiu29/BaiduMap",
       "branch": "main",
       "name": "百度地图去广告",
-      "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 19 个独立开关 关闭即可恢复",
+      "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 15 个独立开关 关闭即可恢复",
       "author": "杏九",
       "icon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png",
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
       "loonVersion": "3.5.3(1014)",
-      "appVersion": "",
+      "appVersion": "V22.4.0",
       "original": "",
-      "updatedAt": "2026-12-26T12:37:25Z",
-      "tgPostUrl": "",
+      "updatedAt": "2026-12-26T14:17:10+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/83",
       "clients": [
         "loon",
         "surge"
@@ -272,7 +272,7 @@
           "type": "switch",
           "default": "true",
           "tag": "首页-隐藏推荐与内容精选",
-          "desc": "隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流"
+          "desc": "隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流（关闭恢复时仍自动去除信息流广告卡）"
         },
         {
           "key": "home_hide_ai_trip",
@@ -293,7 +293,7 @@
           "type": "switch",
           "default": "true",
           "tag": "搜索-隐藏热度飙升榜",
-          "desc": "隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜"
+          "desc": "隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜（保留历史记录）"
         },
         {
           "key": "search_hide_ai",
@@ -364,34 +364,6 @@
           "default": "true",
           "tag": "路线-隐藏沿途热门景区",
           "desc": "隐藏驾车路线规划页「查看沿途热门景区」推荐卡片"
-        },
-        {
-          "key": "mine_hide_car",
-          "type": "switch",
-          "default": "true",
-          "tag": "我的-隐藏我的车",
-          "desc": "隐藏我的页「我的车」卡片"
-        },
-        {
-          "key": "mine_hide_voice",
-          "type": "switch",
-          "default": "true",
-          "tag": "我的-隐藏热门语音",
-          "desc": "隐藏我的页「热门语音」卡片"
-        },
-        {
-          "key": "mine_hide_caricon",
-          "type": "switch",
-          "default": "true",
-          "tag": "我的-隐藏导航车标",
-          "desc": "隐藏我的页「导航车标」卡片"
-        },
-        {
-          "key": "mine_hide_sport",
-          "type": "switch",
-          "default": "true",
-          "tag": "我的-隐藏百度运动",
-          "desc": "隐藏我的页「百度运动」卡片"
         },
         {
           "key": "mine_hide_ugc",
