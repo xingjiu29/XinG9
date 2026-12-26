@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-26T07:02:27Z",
+  "generatedAt": "2026-12-26T12:39:20Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 31,
+  "count": 32,
   "plugins": [
     {
       "id": "1688",
@@ -231,6 +231,182 @@
         "*.gds.alibabadns.com",
         "acs.m.taobao.com",
         "amdc.m.taobao.com"
+      ]
+    },
+    {
+      "id": "BaiduMap",
+      "repo": "BaiduMap",
+      "repoUrl": "https://github.com/xingjiu29/BaiduMap",
+      "branch": "main",
+      "name": "百度地图去广告",
+      "desc": "移除开屏广告、首页横幅广告、底栏「想出门先问我」引导气泡、首页横幅广告、底栏打车「六折起」/详情页底部「特惠」角标与「一键打车立享优惠/酒店预订7折起」浮条/搜索联想「特惠打车领券」横条/路线「车道级焕新/AI副驾进化」气泡/打车页「超划算」/搜索「双旦」/我的店铺「抄底价」角标、登录有好礼与打车页弹窗、地点详情页头部「上古王冠」等游戏与酒店横幅广告及 CPC 广告、路线规划页「司乘安全保障」保险与「终点附近优惠酒店推荐」广告、我的页签到/天天领钱/出行保/借钱/热门活动/皮肤浮窗；非广告模块提供 19 个独立开关 关闭即可恢复",
+      "author": "杏九",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.png",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-26T12:37:25Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon",
+        "surge"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/BaiduMap/main/BaiduMap.sgmodule",
+        "qx": null,
+        "list": null
+      },
+      "files": [
+        "BaiduMap.js",
+        "BaiduMap.plugin",
+        "BaiduMap.png",
+        "BaiduMap.sgmodule",
+        "README.md"
+      ],
+      "arguments": [
+        {
+          "key": "home_hide_feed",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏推荐与内容精选",
+          "desc": "隐藏首页上拉抽屉「精选功能推荐」与「优质内容精选」瀑布流"
+        },
+        {
+          "key": "home_hide_ai_trip",
+          "type": "switch",
+          "default": "true",
+          "tag": "首页-隐藏AI此刻出行卡",
+          "desc": "隐藏首页底部「AI此刻·最优路线」智能出行卡片"
+        },
+        {
+          "key": "search_hide_hotword",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏搜索框热词",
+          "desc": "隐藏首页及搜索页搜索框滚动热词"
+        },
+        {
+          "key": "search_hide_hotrank",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏热度飙升榜",
+          "desc": "隐藏搜索页「热度飙升榜」与「吃喝玩乐」榜"
+        },
+        {
+          "key": "search_hide_ai",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏AI模式与问一问",
+          "desc": "隐藏搜索页左上角「AI模式」按钮、「AI搜索 一问即答」入口与联想词「问一问AI」条目"
+        },
+        {
+          "key": "search_hide_xiaodu",
+          "type": "switch",
+          "default": "true",
+          "tag": "搜索-隐藏小度想想浮标",
+          "desc": "隐藏搜索页键盘上方「小度想想」语音浮标与页面引导浮条"
+        },
+        {
+          "key": "poi_hide_ask_ai",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏问一问AI",
+          "desc": "隐藏地点详情页顶部「问一问 AI」标签"
+        },
+        {
+          "key": "poi_hide_ai_search",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏AI你可能想搜",
+          "desc": "隐藏地点详情页「AI推荐·你可能想搜/可能想问」卡片"
+        },
+        {
+          "key": "poi_hide_notes",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏相关笔记",
+          "desc": "隐藏地点详情页横向「相关笔记」图文滑动卡片"
+        },
+        {
+          "key": "poi_hide_ai_review",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏AI评价",
+          "desc": "隐藏地点详情页评论区「AI评价」卡片"
+        },
+        {
+          "key": "poi_hide_hotel",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏附近酒店推荐",
+          "desc": "隐藏地点详情页「附近酒店推荐」卡片"
+        },
+        {
+          "key": "poi_hide_surrounding",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏周边推荐",
+          "desc": "隐藏地点详情页「周边推荐」卡片"
+        },
+        {
+          "key": "poi_hide_discover",
+          "type": "switch",
+          "default": "true",
+          "tag": "详情页-隐藏发现瀑布流",
+          "desc": "隐藏地点详情页「发现」图文攻略瀑布流"
+        },
+        {
+          "key": "route_hide_scenic",
+          "type": "switch",
+          "default": "true",
+          "tag": "路线-隐藏沿途热门景区",
+          "desc": "隐藏驾车路线规划页「查看沿途热门景区」推荐卡片"
+        },
+        {
+          "key": "mine_hide_car",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-隐藏我的车",
+          "desc": "隐藏我的页「我的车」卡片"
+        },
+        {
+          "key": "mine_hide_voice",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-隐藏热门语音",
+          "desc": "隐藏我的页「热门语音」卡片"
+        },
+        {
+          "key": "mine_hide_caricon",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-隐藏导航车标",
+          "desc": "隐藏我的页「导航车标」卡片"
+        },
+        {
+          "key": "mine_hide_sport",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-隐藏百度运动",
+          "desc": "隐藏我的页「百度运动」卡片"
+        },
+        {
+          "key": "mine_hide_ugc",
+          "type": "switch",
+          "default": "true",
+          "tag": "我的-隐藏全民共建",
+          "desc": "隐藏我的页「全民共建 / 反馈中心」赏金任务卡"
+        }
+      ],
+      "mitm": [
+        "newclient.map.baidu.com",
+        "yongche.baidu.com",
+        "navimso.map.baidu.com",
+        "map-push.cdn.bcebos.com",
+        "lbsugc.cdn.bcebos.com"
       ]
     },
     {
