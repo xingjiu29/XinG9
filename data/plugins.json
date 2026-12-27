@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T05:14:35Z",
+  "generatedAt": "2026-12-27T12:20:49Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 32,
@@ -228,7 +228,7 @@
         }
       ],
       "mitm": [
-        "*.gds.alibabadns.com",
+        "acs.m.taobao.com.gds.alibabadns.com",
         "acs.m.taobao.com",
         "amdc.m.taobao.com"
       ]
