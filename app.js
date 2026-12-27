@@ -53,9 +53,21 @@ function getSortRank(group) {
   return group.charCodeAt(0);
 }
 
+// Custom order overrides within the same initial letter
+const CUSTOM_ORDER = {
+  Damai: 1,
+  Poizon: 2,
+  "RT-MART": 3,
+  Dianping: 999,
+};
+
 function comparePlugins(a, b) {
   const rankDiff = getSortRank(a.initial) - getSortRank(b.initial);
   if (rankDiff !== 0) return rankDiff;
+
+  const orderA = CUSTOM_ORDER[a.repo] ?? 100;
+  const orderB = CUSTOM_ORDER[b.repo] ?? 100;
+  if (orderA !== orderB) return orderA - orderB;
 
   const aIsAscii = /^[0-9A-Za-z]/.test(a.name);
   const bIsAscii = /^[0-9A-Za-z]/.test(b.name);
