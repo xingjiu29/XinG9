@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-27T12:20:49Z",
+  "generatedAt": "2026-12-27T15:11:53Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 32,
+  "count": 33,
   "plugins": [
     {
       "id": "1688",
@@ -1144,6 +1144,49 @@
       "mitm": [
         "superapp.kiwa-tech.com",
         "superapp-public.kiwa-tech.com"
+      ]
+    },
+    {
+      "id": "BurgerKing",
+      "repo": "BurgerKing",
+      "repoUrl": "https://github.com/xingjiu29/BurgerKing",
+      "branch": "main",
+      "name": "汉堡王中国去广告",
+      "desc": "移除弹窗广告、首页顶部轮播、首页国王卡推广横幅、首页热门活动卡片、首页活动浮窗/新人专享券/推广通知条、优惠页顶部推广横幅、点餐页顶部推广横幅与弹窗广告、点餐券包横幅与搜索热词、订单详情页与支付页广告及商城页国王卡横幅",
+      "author": "杏九",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.png",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-27T15:08:57Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon",
+        "surge",
+        "qx"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/BurgerKing/main/BurgerKing.snippet",
+        "list": null
+      },
+      "files": [
+        "BurgerKing.js",
+        "BurgerKing.plugin",
+        "BurgerKing.png",
+        "BurgerKing.sgmodule",
+        "BurgerKing.snippet",
+        "README.md"
+      ],
+      "arguments": [],
+      "mitm": [
+        "bdp-api.bkchina.cn",
+        "bdp-cdn.bkchina.cn",
+        "saas.e-pointchina.com.cn",
+        "k8s-log-ca01611ad81414ceeb6e7da0916de6f6b.cn-shanghai.log.aliyuncs.com"
       ]
     },
     {
