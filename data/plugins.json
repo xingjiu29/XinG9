@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T05:45:11Z",
+  "generatedAt": "2026-12-28T09:05:54Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 33,
+  "count": 34,
   "plugins": [
     {
       "id": "1688",
@@ -231,6 +231,49 @@
         "acs.m.taobao.com.gds.alibabadns.com",
         "acs.m.taobao.com",
         "amdc.m.taobao.com"
+      ]
+    },
+    {
+      "id": "CHAGEE",
+      "repo": "CHAGEE",
+      "repoUrl": "https://github.com/xingjiu29/CHAGEE",
+      "branch": "main",
+      "name": "霸王茶姬去广告",
+      "desc": "适配霸王茶姬微信/支付宝小程序、CHAGEE HK 及 CHAGEE 移除开屏广告、弹窗广告、悬浮挂件、首页轮播与活动横幅、点单页横幅、我的页腰部横幅及数据埋点 (不推荐大陆APP使用本插件）",
+      "author": "杏九",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.png",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-28T09:04:05Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon",
+        "surge",
+        "qx"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/CHAGEE/main/CHAGEE.snippet",
+        "list": null
+      },
+      "files": [
+        "CHAGEE.js",
+        "CHAGEE.plugin",
+        "CHAGEE.png",
+        "CHAGEE.sgmodule",
+        "CHAGEE.snippet",
+        "README.md"
+      ],
+      "arguments": [],
+      "mitm": [
+        "gw.chagee.com",
+        "api-sea.chagee.com",
+        "miniapp.qmai.cn",
+        "webapiga.qmai.cn"
       ]
     },
     {
