@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T15:02:28Z",
+  "generatedAt": "2026-12-28T16:04:11Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 35,
@@ -1864,10 +1864,10 @@
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
       "loonVersion": "3.5.3(1014)",
-      "appVersion": "",
+      "appVersion": "V8.89.0",
       "original": "",
-      "updatedAt": "2026-12-28T14:38:48Z",
-      "tgPostUrl": "",
+      "updatedAt": "2026-12-28T15:06:44+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/89",
       "clients": [
         "loon",
         "surge",
