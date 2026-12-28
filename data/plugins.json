@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T09:05:54Z",
+  "generatedAt": "2026-12-28T15:02:28Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 34,
+  "count": 35,
   "plugins": [
     {
       "id": "1688",
@@ -245,10 +245,10 @@
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
       "loonVersion": "3.5.3(1014)",
-      "appVersion": "",
+      "appVersion": "V3.51.0",
       "original": "",
-      "updatedAt": "2026-12-28T09:04:05Z",
-      "tgPostUrl": "",
+      "updatedAt": "2026-12-28T09:22:40+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/88",
       "clients": [
         "loon",
         "surge",
@@ -1850,6 +1850,107 @@
         "ad.maoyan.com",
         "portal-portm.meituan.com",
         "mapi.dianping.com"
+      ]
+    },
+    {
+      "id": "Meituan-Waimai",
+      "repo": "Meituan-Waimai",
+      "repoUrl": "https://github.com/xingjiu29/Meituan-Waimai",
+      "branch": "main",
+      "name": "美团外卖去广告",
+      "desc": "移除开屏广告、首页弹窗/二楼/搜索轮播/角标/信息流广告与运营卡、搜索热榜、频道页/闪购页/买药页/订单详情页广告与推荐、我的页神券与食安横幅及底部猜你喜欢，并提供底栏神券与我的页模块独立开关",
+      "author": "杏九",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.png",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "",
+      "original": "",
+      "updatedAt": "2026-12-28T14:38:48Z",
+      "tgPostUrl": "",
+      "clients": [
+        "loon",
+        "surge",
+        "qx"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/Meituan-Waimai/main/Meituan%20Waimai.snippet",
+        "list": null
+      },
+      "files": [
+        "Meituan Waimai.js",
+        "Meituan Waimai.plugin",
+        "Meituan Waimai.png",
+        "Meituan Waimai.sgmodule",
+        "Meituan Waimai.snippet",
+        "README.md"
+      ],
+      "arguments": [
+        {
+          "key": "hide_tab_shenquan",
+          "type": "switch",
+          "default": "true",
+          "tag": "隐藏底栏神券",
+          "desc": "隐藏首页底部导航栏神券标签"
+        },
+        {
+          "key": "hide_mine_assets",
+          "type": "switch",
+          "default": "true",
+          "tag": "隐藏我的资产",
+          "desc": "隐藏我的页我的资产模块"
+        },
+        {
+          "key": "hide_mine_wallet",
+          "type": "switch",
+          "default": "true",
+          "tag": "隐藏我的钱包",
+          "desc": "隐藏我的页我的钱包模块"
+        },
+        {
+          "key": "hide_mine_recommend",
+          "type": "switch",
+          "default": "true",
+          "tag": "隐藏我的更多推荐",
+          "desc": "隐藏我的页更多推荐模块"
+        },
+        {
+          "key": "hide_mine_favorite",
+          "type": "switch",
+          "default": "false",
+          "tag": "隐藏我的收藏",
+          "desc": "隐藏我的页我的收藏模块"
+        },
+        {
+          "key": "hide_mine_functions",
+          "type": "switch",
+          "default": "false",
+          "tag": "隐藏我的功能",
+          "desc": "隐藏我的页我的功能模块"
+        },
+        {
+          "key": "hide_mine_services",
+          "type": "switch",
+          "default": "false",
+          "tag": "隐藏我的服务",
+          "desc": "隐藏我的页我的服务模块"
+        }
+      ],
+      "mitm": [
+        "portal-portm.meituan.com",
+        "h.meituan.com",
+        "wmapi.meituan.com",
+        "scapi.waimai.meituan.com",
+        "hcapi.waimai.meituan.com",
+        "i.waimai.meituan.com",
+        "sqt.meituan.com",
+        "mads.meituan.com",
+        "httpdns.meituan.com",
+        "httpdnsvip.meituan.com",
+        "httpdnsmultiapi.meituan.com",
+        "httpdnsmultiapivip.meituan.com"
       ]
     },
     {
