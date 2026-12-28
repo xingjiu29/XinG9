@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-27T22:00:42Z",
+  "generatedAt": "2026-12-28T05:45:11Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 33,
@@ -3537,14 +3537,14 @@
           "type": "switch",
           "default": "true",
           "tag": "回答-其他问题与推荐文章",
-          "desc": "保留原问题全部回答，仅隐藏下翻出现的其他问题与推荐文章"
+          "desc": "保留原问题全部回答，仅隐藏往下翻出现的其他问题与推荐文章"
         },
         {
           "key": "ansNextAll",
           "type": "switch",
           "default": "false",
           "tag": "回答-隐藏下方全部回答与推荐",
-          "desc": "开启后只看当前回答或文章，隐藏下方所有其他回答与推荐（默认保留）"
+          "desc": "开启后只看当前回答或文章 隐藏下方所有其他回答与推荐（默认保留）"
         },
         {
           "key": "pinSearch",
