@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-30T13:57:21Z",
+  "generatedAt": "2026-12-30T14:33:17Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 36,
+  "count": 37,
   "plugins": [
     {
       "id": "1688",
@@ -2116,6 +2116,45 @@
       ]
     },
     {
+      "id": "CAR-Inc.",
+      "repo": "CAR-Inc.",
+      "repoUrl": "https://github.com/xingjiu29/CAR-Inc.",
+      "branch": "main",
+      "name": "神州租车去广告",
+      "desc": "移除神州租车开屏广告、首页弹窗、推荐瀑布流、轮播推广及我的页推广模块",
+      "author": "杏九",
+      "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/20/b0/ab20b0ad-96cf-de77-cc4f-25558e894bd8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "V9.6.6",
+      "original": "",
+      "updatedAt": "2026-12-30T14:32:53+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/92",
+      "clients": [
+        "loon",
+        "surge",
+        "qx"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/CAR-Inc./main/CAR%20Inc.snippet",
+        "list": null
+      },
+      "files": [
+        "CAR Inc.js",
+        "CAR Inc.plugin",
+        "CAR Inc.sgmodule",
+        "CAR Inc.snippet",
+        "README.md"
+      ],
+      "arguments": [],
+      "mitm": [
+        "apiproxy.zuche.com"
+      ]
+    },
+    {
       "id": "BTG-Homeinns",
       "repo": "BTG-Homeinns",
       "repoUrl": "https://github.com/xingjiu29/BTG-Homeinns",
@@ -2796,7 +2835,7 @@
       "name": "小象超市去广告",
       "desc": "移除开屏广告、全量弹窗与福利中心浮标、底栏会员红球与活动底图、首页金刚位角标/年货节大横幅/限时秒杀/严选好物/信息流轮播广告卡、搜索框轮播词/搜索发现/热搜榜单、购物车与我的页你可能想买、我的页会员卡/资产行/运营推广/企业采购批发价角标/中部横幅",
       "author": "杏九",
-      "icon": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Spermarket.png",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.png",
       "tag": "去广告",
       "homepage": "https://t.me/XinG9102",
       "loonVersion": "3.5.3(1014)",
