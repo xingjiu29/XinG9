@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-28T16:04:11Z",
+  "generatedAt": "2026-12-30T11:00:16Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
-  "count": 35,
+  "count": 36,
   "plugins": [
     {
       "id": "1688",
@@ -2786,6 +2786,52 @@
       "mitm": [
         "digital.hilton.com.cn",
         "sdk.iad-05.braze.com"
+      ]
+    },
+    {
+      "id": "Xiaoxiang-Supermarket",
+      "repo": "Xiaoxiang-Supermarket",
+      "repoUrl": "https://github.com/xingjiu29/Xiaoxiang-Supermarket",
+      "branch": "main",
+      "name": "小象超市去广告",
+      "desc": "移除开屏广告、全量弹窗与福利中心浮标、底栏会员红球与活动底图、首页金刚位角标/年货节大横幅/限时秒杀/严选好物/信息流轮播广告卡、搜索框轮播词/搜索发现/热搜榜单、购物车与我的页你可能想买、我的页会员卡/资产行/运营推广/企业采购批发价角标/中部横幅",
+      "author": "杏九",
+      "icon": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Spermarket.jpg",
+      "tag": "去广告",
+      "homepage": "https://t.me/XinG9102",
+      "loonVersion": "3.5.3(1014)",
+      "appVersion": "V7.42.0",
+      "original": "",
+      "updatedAt": "2026-12-30T10:59:45+00:00",
+      "tgPostUrl": "https://t.me/XinG9102/91",
+      "clients": [
+        "loon",
+        "surge",
+        "qx"
+      ],
+      "urls": {
+        "loon": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.plugin",
+        "surge": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.sgmodule",
+        "qx": "https://raw.githubusercontent.com/xingjiu29/Xiaoxiang-Supermarket/main/Xiaoxiang%20Supermarket.snippet",
+        "list": null
+      },
+      "files": [
+        "README.md",
+        "Xiaoxiang Spermarket.jpg",
+        "Xiaoxiang Supermarket.js",
+        "Xiaoxiang Supermarket.plugin",
+        "Xiaoxiang Supermarket.sgmodule",
+        "Xiaoxiang Supermarket.snippet"
+      ],
+      "arguments": [],
+      "mitm": [
+        "portal-portm.meituan.com",
+        "h.meituan.com",
+        "mall.meituan.com",
+        "httpdns.meituan.com",
+        "httpdnsvip.meituan.com",
+        "httpdnsmultiapi.meituan.com",
+        "httpdnsmultiapivip.meituan.com"
       ]
     },
     {
