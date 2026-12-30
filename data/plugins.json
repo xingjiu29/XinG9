@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-30T14:33:17Z",
+  "generatedAt": "2026-12-30T23:27:36Z",
   "owner": "xingjiu29",
   "telegram": "https://t.me/XinG9102",
   "count": 37,
@@ -2121,7 +2121,7 @@
       "repoUrl": "https://github.com/xingjiu29/CAR-Inc.",
       "branch": "main",
       "name": "神州租车去广告",
-      "desc": "移除神州租车开屏广告、首页弹窗、推荐瀑布流、轮播推广及我的页推广模块",
+      "desc": "移除开屏广告、弹窗广告 精简「首页」、「车生活」页、「我的」页",
       "author": "杏九",
       "icon": "https://is1-ssl.mzstatic.com/image/thumb/Purple211/v4/ab/20/b0/ab20b0ad-96cf-de77-cc4f-25558e894bd8/AppIcon-0-0-1x_U007emarketing-0-6-0-85-220.png/512x512bb.jpg",
       "tag": "去广告",
